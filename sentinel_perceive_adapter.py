@@ -86,7 +86,9 @@ class SentinelPerceiveAdapter:
             producer=artifact.metadata.origin_status.value if hasattr(artifact.metadata.origin_status, 'value') else str(artifact.metadata.origin_status),
             origin=artifact.metadata.origin_status.value if hasattr(artifact.metadata.origin_status, 'value') else "SENTINEL",
             authority=artifact.metadata.authority_status.value if hasattr(artifact.metadata.authority_status, 'value') else "SYSTEM",
-            epistemic_status=artifact.metadata.epistemic_status.value if hasattr(artifact.metadata.epistemic_status, 'value') else "INFERRED",
+            # An unreadable status is UNKNOWN, never INFERRED: the kernel checks UNKNOWN to INFERENCE as a promotion
+            # (it needs a named method and support), so a default of INFERRED would skip that check. Ledger S36-100.
+            epistemic_status=artifact.metadata.epistemic_status.value if hasattr(artifact.metadata.epistemic_status, 'value') else "UNKNOWN",
             lineage=artifact.metadata.parent_artifact_ids or [],
             context=context,
             timestamp=datetime.now(timezone.utc),

@@ -171,33 +171,33 @@ _GOLDEN_CASES = [
 # (engines, decision_fingerprint) recorded on main before this change.
 _GOLDEN_MAIN = {
     "calm": (['heuristic'],
-        "42a607cebeb375a0efa4b988aff9fa2cd09290eafd1b5bb9beb664edb9686ad8"),
+        "89ba9d0b2b584ccc88374251834a6c522c8aff0d2e8c6f7827f80590b701c342"),
     "low_o2": (['heuristic', 'behavioral'],
-        "2a7aa1c6b111006e4d5eb85428a989800714671ca88377efb847374bf75782d9"),
+        "8be04c68b109bb098a4869c0824a315a3b7ff5a7e0ac8fdca5959330706d6990"),
     "o2_boundary": (['heuristic'],
-        "92d188d05e66e52e2c3e9a2c2eb336039a003e730c7e0d8f8d6b264c50866d24"),
+        "4e21c46e8352adbe674e6ab23b124e287df6079e79a8a98c16489faf392d28c5"),
     "hr_high": (['heuristic', 'behavioral'],
-        "6a5a8b0b09d36a849754b719192e8d15c0880550a61e6d32ccb2847dcd9c87b3"),
+        "d2de6d30bf4d8a72ce22b335a9accaa67b3aac5156e62fa6960ea229641942cd"),
     "hr_boundary_hi": (['heuristic'],
-        "4babdb278809d718e334d10a2b18373be14b102e8fe976cd522823ef028fb109"),
+        "ea420d88e5bfe0b2ef4dedb181ebdb8ae52d9940b53d0dbb2e9e187e4801552d"),
     "hr_low": (['heuristic', 'behavioral'],
-        "29534aa2d2bd56d97dae7988d01f51421906e9aaa43931b318b7f390d5521dc5"),
+        "0b53dac80d224e6142f3988c685056b2ea73a0840c180a05f1142688cefc74eb"),
     "hr_boundary_lo": (['heuristic'],
-        "49ac68a78615ce9b635b078cf037cba4d77520c676d997d29a6dfb93d24f50c0"),
+        "d531f7667a94315da8ea51772841410f0277d777eaf6d4dee18d6a006732cca9"),
     "rr_only": (['heuristic', 'behavioral'],
-        "2ee5a66ce09980ec1365cca955033622f93878529a6387fa1ff2255c33fe2c09"),
+        "46bb52208a4a1c347000ca3e5bf65078f57dc90c1c15582055ac4f650c7c0b62"),
     "rr_boundary": (['heuristic'],
-        "7448203a8c657d5edd3fd5c6d509fd96a9405fe19792b4ab4ed550d83f98cf45"),
+        "abebc0e4d437dc70a6d52983cdb0e5dc5c6fff4133b3030aa5cbc9a62407307f"),
     "temp_only": (['heuristic', 'behavioral'],
-        "de872f23cd0dab603ddba68bb250870d7a9a89be33dffb99b7666cc198cb8a94"),
+        "9b1ec264d71bc045717320a267320484708548f0ce20b08e330a137538ea280b"),
     "temp_boundary": (['heuristic'],
-        "6916f21f72061540a5d2c13d0e3f612db72f70b3e5098859f340e9aea3cb6605"),
+        "3f74dd9f9a6f206a1d161eab0b8baf964031694bb43872c63a6db62bf6bf9af2"),
     "rr_and_temp": (['heuristic', 'behavioral'],
-        "b317f63d6f6d02eb3b9e2a90ea713dccb2d5b8cb263584408c37d447c8b7d8a5"),
+        "34389aa35dadc2888764cee9de1a6e5925352a12f4a5cc2d32e4705cc5b121d3"),
     "force_heavy": (['heuristic', 'bayesian', 'trajectory', 'drift', 'physiological_reserve'],
-        "2bd6cfb3136f6456d5ade5de3fd6fc10d0deff1f48191d3af3652e1d0ad450a8"),
+        "54eccab4f27dfcaeb77e4a84c532066434dc206be030e7b4b038ddc821c4b2d4"),
     "critical": (['heuristic', 'bayesian', 'trajectory', 'drift', 'behavioral', 'physiological_reserve'],
-        "e3bdebe66006384b88a52319c2a8024ffe002bd1840f527f9e8cc7d682d6f714"),
+        "eae1dd5131ed99efec0b2c8e45328b98b8a7b5b21172ec279a6c3ed45e38010e"),
 }
 
 # The fingerprints below were regenerated ONCE, deliberately, when a decision began to record `logic_version` (a digest of what
@@ -210,13 +210,13 @@ _GOLDEN_MAIN = {
 # recorded from main's code on 3.11, and not something this change introduced. The engine lists and the
 # entry shapes are identical on every version; only these fingerprints differ.
 _GOLDEN_MAIN_PRE_312 = {
-    "low_o2": "eae76e358a0b4a552226386a690177fc45f8314e96fe6ee0d2e9323e9cfe643e",
-    "hr_high": "936fa6e7435d8ef54e4609aa032704abaf53ed2093de24da22b55a3f56b060bc",
-    "hr_low": "ca2221a69fff3a37ad9fee63e2a842729fc88428bb1d98bdb22d2ac159e8f2bd",
-    "rr_only": "e628af70eccc5edf62889d120635b541934ca4e9189587c26d976ba8302614b5",
-    "temp_only": "ad58596363b8c8122f272b98e935ec1ccaf8cbdb8578cd1f5335826509a1d80a",
-    "rr_and_temp": "7283c1686ec11da7f7a20f415743954a35af206f0c5035458f9ea292f4699e1c",
-    "hr_boundary_lo": "49ac68a78615ce9b635b078cf037cba4d77520c676d997d29a6dfb93d24f50c0",
+    "low_o2": "152ab40b8a15e9e9338154d96068e3d4af3f45156c0ad45bed5677324b2d2495",
+    "hr_high": "7643679e46fafecd32b6ffb549150a3839e816ed86dbd0a93f0264a97b08303a",
+    "hr_low": "9a5112e27c41d6b124715575d51a551e086c32b1dea6a981e80c5402529873c3",
+    "rr_only": "1ffaed8dfc1a4fa58c4aff3f8417570729e0b53eb6ade808c1d1c4b2d908d779",
+    "temp_only": "942cccc7a22245a35b2752d03d700ec3ef9211892fa27dcb4e9023a46eb5eb33",
+    "rr_and_temp": "b347edcc266961435f131fdd42367d01ae7592b939d2f68752be42f556b94823",
+    "hr_boundary_lo": "d531f7667a94315da8ea51772841410f0277d777eaf6d4dee18d6a006732cca9",
 }
 
 
