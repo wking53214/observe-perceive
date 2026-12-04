@@ -10,7 +10,7 @@ INCORPORATES ALL SESSION FIXES:
 - Heuristic: data-completeness confidence, age-adjusted norms, proper regime distributions
 - Drift: None-safe early exit, explicit critical floor
 - Behavioral: independent dangerous pattern detection, alert=None handling
-- Bayesian: age-group lookup, module-level imports, continuous likelihood
+- Z-score deviation (formerly named Bayesian): age-group lookup, module-level imports, continuous deviation weight
 - Adversarial: streak detection, time-aware thresholds, float-safe comparisons
 - Scheduler/Queue/Store: retry-requeue, CancelledError handling, TTL eviction, deep-copy export
 
@@ -524,9 +524,18 @@ class RiskAdapters:
         return RiskOutput("heuristic", score, confidence, regime_distribution(score), triggered, datetime.now(timezone.utc))
 
     @staticmethod
-    def bayesian(vitals: VitalsSnapshot, norms: Optional[Mapping[str, Mapping[str, float]]] = None,
-                 age_bounds: Tuple[float, ...] = AGE_GROUP_UPPER_MONTHS) -> RiskOutput:
-        """FIX: age-group lookup (no hardcoded toddler norms), continuous sigmoid likelihood.
+    def zscore_deviation(vitals: VitalsSnapshot, norms: Optional[Mapping[str, Mapping[str, float]]] = None,
+                         age_bounds: Tuple[float, ...] = AGE_GROUP_UPPER_MONTHS) -> RiskOutput:
+        """Z-score deviation from age-band norms for SpO2 and heart rate (formerly named `bayesian`).
+
+        This is not Bayesian inference: there is no prior, no likelihood and no posterior. Each z-score is measured against
+        a centre taken from the age group's norms (spread: 3.0 for SpO2, a quarter of the norm range for heart rate) and
+        becomes a deviation weight `1 - exp(-k * z**2)`, with k 0.15 for SpO2 (below the centre only) and 0.10 for heart
+        rate (the `likelihood_*` locals hold these weights, not likelihoods). When SpO2 is more than 2 SD below its
+        centre, 0.4 times its weight is added; when heart rate is more than 2 SD from its centre, 0.3 times its weight is
+        added. Confidence is the constant 0.85, not a prior. The engine key stays "bayesian" (in
+        `ObserveClinicalEngine.ENGINE_MAP`, in `RiskOutput.engine_name` and in every recorded decision), and
+        `RiskAdapters.bayesian` stays as an alias, so no caller or stored record breaks.
 
         `norms` and `age_bounds` are the clinician-adjustable settings; the defaults are the original tables."""
         triggered = []
@@ -569,6 +578,9 @@ class RiskAdapters:
         out = RiskOutput("bayesian", score, confidence, regime_distribution(score), triggered, datetime.now(timezone.utc))
         out.debug_info = debug_info  # FIX: diagnostics go here, not triggered_rules
         return out
+
+    # Backward-compatible alias: the old, misleading name. Same function; see `zscore_deviation`.
+    bayesian = zscore_deviation
 
     @staticmethod
     def trajectory(vitals: VitalsSnapshot) -> RiskOutput:
@@ -965,11 +977,16 @@ class RiskAdaptersPhysiological:
 
 
 # ============================================================================
-# BAYESIAN FUSION (entropy-based engine selection feedback)
+# CONFIDENCE-WEIGHTED FUSION (formerly named BayesianFusion)
 # ============================================================================
 
-class BayesianFusion:
-    """Confidence-weighted fusion of multiple engine outputs."""
+class ConfidenceWeightedFusion:
+    """Confidence-weighted fusion of multiple engine outputs (formerly named `BayesianFusion`).
+
+    This is not Bayesian: no prior is updated and no posterior is computed. The fused risk and the regime distribution
+    are averages of the active engines' outputs weighted by each engine's confidence (a linear opinion pool), with a
+    syndrome floor: a DANGEROUS_PATTERN finding raises the fused risk to that engine's own score. `BayesianFusion`
+    stays as an alias, so no caller breaks."""
 
     @staticmethod
     def fuse(outputs: List[RiskOutput]) -> tuple[float, float, Dict[str, float], str]:
@@ -1026,6 +1043,10 @@ class BayesianFusion:
             rationale += f"; {len(abstained_names)} abstained ({', '.join(abstained_names)})"
         rationale += rationale_floor
         return fused_risk, entropy, regime_probs, rationale
+
+
+# Backward-compatible alias: the old, misleading name. Same class; see `ConfidenceWeightedFusion`.
+BayesianFusion = ConfidenceWeightedFusion
 
 
 # ============================================================================
@@ -1557,7 +1578,7 @@ class ObserveClinicalEngine:
 
     ENGINE_MAP = {
         "heuristic": RiskAdapters.heuristic,
-        "bayesian": RiskAdapters.bayesian,
+        "bayesian": RiskAdapters.zscore_deviation,
         "trajectory": RiskAdapters.trajectory,
         "drift": RiskAdapters.drift,
         "behavioral": RiskAdapters.behavioral_vaccine,
@@ -1954,7 +1975,7 @@ class ObserveClinicalEngine:
             ))
             selected = selected + ["trajectory_kalman"]
 
-        fused_risk, entropy, regime_probs, rationale = BayesianFusion.fuse(outputs)
+        fused_risk, entropy, regime_probs, rationale = ConfidenceWeightedFusion.fuse(outputs)
         if not unassessable:  # masked-data entropy must not pick the next reading's engines
             with self._state_lock:
                 self._patient_entropy[subject] = entropy
