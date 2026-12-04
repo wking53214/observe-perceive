@@ -87,8 +87,13 @@ class PerceiveConservationAdapter:
     # explicit `authorization_refs` list in the request context makes a
     # proposition HUMAN_AUTHORIZED, and then the kernel's root admission
     # demands that those references exist and are about that proposition.
+    #
+    # EXPLICIT means "the producer declared it", not "it was measured", so it
+    # becomes ASSUMPTION. Only a word that already names a strong status
+    # (FACT, OBSERVATION) reaches the kernel's strong tier; no translation
+    # raises confidence. The cross-repo table is docs/EPISTEMIC_VOCABULARIES.md.
     EPISTEMIC = {
-        "FACT": "FACT", "OBSERVATION": "OBSERVATION", "EXPLICIT": "OBSERVATION",
+        "FACT": "FACT", "OBSERVATION": "OBSERVATION", "EXPLICIT": "ASSUMPTION",
         "INFERRED": "INFERENCE", "INFERENCE": "INFERENCE", "ESTIMATED": "ESTIMATED",
         "ASSUMPTION": "ASSUMPTION", "RECOMMENDATION": "RECOMMENDATION", "DECISION": "DECISION",
         "UNKNOWN": "UNKNOWN", "CONFLICTED": "CONFLICTED", "SIMULATED": "SIMULATED",
