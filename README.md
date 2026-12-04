@@ -113,6 +113,7 @@ Sibling checkout first, installed package second; tests skip when neither is pre
 - Does **not** ship a deployable SaaS. Library + demo (`demo_why.py`).
 - Does **not** claim FDA-cleared clinical detection. `fda_510k_checklist.py` is a checklist, not a submission.
 - Does **not** establish HIPAA, FDA, SOX or GDPR compliance. `compliance_exporters.py` reformats ledger entries into layouts modelled on those regimes; its timestamp reduction (date and hour kept) is **not** HIPAA Safe Harbor, and `overall_compliant` means only that both audit chains verify. No privacy, regulatory or legal review has happened, and the pediatric thresholds are provisional, not clinically validated.
+- Does **not** carry the PhysioNet real-data result. That result (73% sensitivity and 10% specificity at threshold 0.7 on the PhysioNet/CinC Challenge 2019 training data, 500 adult ICU subjects: 45 septic, 455 non-septic) belongs to OBSERVE's separate adult `dynamics/` detector, not to this engine (`observe_consolidated.py`). It comes from one owner-run Colab run of `eval_physionet.py` on 2026-06-23, whose output was printed to the console and not saved; no commit SHA exists for the code that produced it. This repository has no PhysioNet code, data or results, so the result cannot be reproduced from here. Ledger DR-G7-006.
 - Does **not** perform post-execution agent routing.
 
 ## 4. Brutally Honest Current Status & Gaps
