@@ -22,7 +22,7 @@ def test_the_kernel_receives_the_requests_epistemic_claims_as_propositions(orche
     root = kernel.ledger.artifact("b1")
     assert [p.proposition_id for p in root.propositions] == ["p-b1"]
     p = root.propositions[0]
-    assert (p.epistemic_status.value, p.origin.value, p.authority.value) == ("OBSERVATION", "HUMAN_ORIGINATED", "NONE")
+    assert (p.epistemic_status.value, p.origin.value, p.authority.value) == ("ASSUMPTION", "HUMAN_ORIGINATED", "NONE")
     assert p.metadata["declared_epistemic_status"] == "EXPLICIT" and p.metadata["declared_authority"] == "CLINICIAN"
     decision = _decision_artifact(kernel, result)
     ids = [q.proposition_id for q in decision.propositions]
