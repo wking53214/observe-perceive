@@ -6,7 +6,7 @@ Pediatric sepsis monitoring is the **reference domain**, not the product boundar
 
 ## Role Within ≡TACK
 
-- **What it is.** The orchestrator that runs the orchestrator path (Admission, Observation, Policy, Conservation, Execution, Audit) by calling other libraries. "Orchestrator path" in this README means the path this repo's own orchestrator runs when a caller invokes it, as opposed to the extracted alpha, zeta, beta, delta copies. It does not mean deployed or in use: the repo ships as a library plus demos (section 3), and Phase 0 found no ≡TACK repo that imports it (REPORTED; not re-checked across all repos).
+- **What it is.** The orchestrator that runs the orchestrator path (Admission, Observation, Policy, Conservation, Execution, Audit) by calling other libraries. Admission is not run by the orchestrator itself: it is an optional door a caller opens first through `GatewayAdmissionAdapter` (`gateway_admission_adapter.py`), which the orchestrator never imports; the orchestrator only re-checks a sealed admission it is handed. "Orchestrator path" in this README means the path this repo's own orchestrator runs when a caller invokes it, as opposed to the extracted alpha, zeta, beta, delta copies. It does not mean deployed or in use: the repo ships as a library plus demos (section 3), and Phase 0 found no ≡TACK repo that imports it (REPORTED; not re-checked across all repos).
 - **Authority matrix.** Evaluation (OBSERVE fusion, PERCEIVE gates), enforcement for actions routed through its single-use execution guard, evidence generation (hash-chained execution ledger and receipts, signed when a signer is configured). Admission is Governance_Gateway's and conservation is Conservation_Kernel's. It does not issue human grants (no identity registry or grant lifecycle) and does not authenticate people.
 - **Owns.** The orchestrator, execution guard, adapters, PERCEIVE and OBSERVE modules, and the execution ledger.
 - **Does not own.** Admission, conservation judgment, grants, or the extracted alpha, zeta, beta, delta spine (not imported here).
@@ -32,8 +32,9 @@ Statements of record from the owner. They add intent and process. They change no
 Signals / artifacts
         │
         ▼
- ADMISSION          Governance_Gateway          well-formed? scoped? digest ok?
-        │                                        refusal → NOT_ADMITTED
+ ADMISSION (opt.)   Governance_Gateway          well-formed? scoped? digest ok?
+        │      (caller-side door, not run by       refusal → NOT_ADMITTED
+        │       the orchestrator itself)
         ▼
  OBSERVATION        observe_consolidated        evidence → fused regime / Keys
         │
