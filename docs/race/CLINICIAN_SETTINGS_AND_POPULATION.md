@@ -86,10 +86,13 @@ person at WARNING with the finding, rather than reassured or falsely alarmed by 
 
 ## Limitations and unknowns
 
-- **The child norms still false-flag older children.** A healthy 12 year old at heart rate 70 is still `BRADYCARDIA: 70 <
-  100`, because one "child" row (heart rate 100 to 130) covers 3 to 18 years. The floor does not touch this; the clinician
-  can change it (`norms.school.hr_low`, or move `age_group_upper_months`). **Done 2026-11-23:** the "child" row was split into
-  preschool, school and adolescent rows, with provisional limits from published references (see the comment above `PEDIATRIC_NORMS`); still needs clinical sign-off.
+- **The child heart-rate limits are fixed (2026-11-23) but still provisional.** Before the fix, a healthy 12 year old at heart rate 70
+  was flagged `BRADYCARDIA: 70 < 100`, because one "child" row (heart rate 100 to 130) covered 3 to 18 years. That row is
+  now split into preschool (3 to under 6), school (6 to under 12) and adolescent (12 and up) rows, with limits taken from
+  published references (see the comment above `PEDIATRIC_NORMS`). Checked 2026-12-06 against `RiskAdapters.heuristic`: a
+  healthy 8 year old at heart rate 85 and a healthy 12 year old at heart rate 70 are no longer flagged, and a 5 year old at
+  45 and an 8 year old at 40 still are. The limits are proxies, not clinically validated, and still need clinical sign-off.
+  The clinician can change them (`norms.school.hr_low`, or move `age_group_upper_months`).
 - **Not yet settings (still constants in source):** the syndrome thresholds (septic shock, respiratory distress,
   hypovolemic shock), the engine-selection gate (`engine_gate` is a choice of two, not values), fusion weights and
   risk-to-regime bands, dwell count and lock seconds, the physical-plausibility bounds on vitals, and the heuristic's own
