@@ -120,8 +120,11 @@ class TestFortressLyapunovMode:
         assert result.authority is not None
 
     def test_stress_with_verification(self):
-        """Test with provenance verification."""
-        adapter = FortressPerceiveAdapter(controller_mode="lyapunov")
+        """Test with provenance verification: only a signature made with the provenance key verifies."""
+        from fortress_unified import Payload, payload_signature
+        key = b"test-provenance-key-not-secret"
+        adapter = FortressPerceiveAdapter(controller_mode="lyapunov", provenance_key=key)
+        signature = payload_signature(key, Payload(body="Verified artifact", metadata={"source_id": "sentinel-456"}))
 
         # Verified artifact
         result_verified = adapter.process_governance_request(
@@ -130,19 +133,19 @@ class TestFortressLyapunovMode:
             artifact_content="Verified artifact",
             artifact_metadata={
                 "origin": "sentinel-456",
-                "signature": "valid-sig"
+                "signature": signature
             },
             artifact_hash="sha256-def456"
         )
 
-        # Unverified artifact
+        # Unverified artifact: a made-up signature value no longer counts as verified
         result_unverified = adapter.process_governance_request(
             request_id="req-lya-003",
             perceive_decision={"error_signal": 5.0, "live_signal": 100.0},
             artifact_content="Unverified artifact",
             artifact_metadata={
                 "origin": "unknown",
-                "signature": None
+                "signature": "valid-sig"
             }
         )
 

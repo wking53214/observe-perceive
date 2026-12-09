@@ -106,6 +106,7 @@ class FortressPerceiveAdapter:
         controller_mode: str = "energy",
         enable_logging: bool = True,
         audit_key: Optional[str] = None,
+        provenance_key: Optional[bytes] = None,
     ):
         """
         Initialize FORTRESS adapter with controller selection.
@@ -120,8 +121,17 @@ class FortressPerceiveAdapter:
                 cannot be verified anywhere else. There is no default key.
                 A whitespace-only audit_key is not installed. Profile
                 "production" refuses a blank, short or published key.
+            provenance_key: key fortress-kernel uses to check a payload's
+                signature (HMAC-SHA256 over its source_id and body; see
+                fortress_unified.payload_signature). None verifies nothing:
+                every payload is UNVERIFIED and carries the unsigned risk. A
+                signature value alone never counts as verified. Needs
+                fortress-kernel f21c634 or later.
         """
-        self.config = FortressConfig(controller_mode=controller_mode)
+        if provenance_key:
+            self.config = FortressConfig(controller_mode=controller_mode, provenance_key=bytes(provenance_key))
+        else:
+            self.config = FortressConfig(controller_mode=controller_mode)
         self.fortress = FortressUnified(self.config)
         # FortressUnified builds its ledger without a key argument, so the
         # configured key is passed here, before anything is recorded. The
