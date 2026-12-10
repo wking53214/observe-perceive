@@ -6,7 +6,7 @@ Pediatric sepsis monitoring is the **reference domain**, not the product boundar
 
 ## Role Within ≡TACK
 
-- **What it is.** The orchestrator that runs the orchestrator path (Admission, Observation, Policy, Conservation, Execution, Audit) by calling other libraries. Admission is not run by the orchestrator itself: it is an optional door a caller opens first through `GatewayAdmissionAdapter` (`gateway_admission_adapter.py`), which the orchestrator never imports; the orchestrator only re-checks a sealed admission it is handed. "Orchestrator path" in this README means the path this repo's own orchestrator runs when a caller invokes it, as opposed to the extracted alpha, zeta, beta, delta copies. It does not mean deployed or in use: the repo ships as a library plus demos (section 3), and Phase 0 found no ≡TACK repo that imports it (REPORTED; not re-checked across all repos).
+- **What it is.** The orchestrator that runs the orchestrator path (Observation, Policy, Conservation, Execution, Audit) by calling other libraries. Admission is not a stage the orchestrator runs: it is an optional door a caller opens first through `GatewayAdmissionAdapter` (`gateway_admission_adapter.py`). The orchestrator never imports Governance_Gateway or that adapter and never calls the Gateway; it only recomputes the seal on a Gateway artifact a caller passes in its context (`gateway_admission`, `gateway_scope`) before it executes. "Orchestrator path" in this README means the path this repo's own orchestrator runs when a caller invokes it, as opposed to the extracted alpha, zeta, beta, delta copies. It does not mean deployed or in use: the repo ships as a library plus demos (section 3), and Phase 0 found no ≡TACK repo that imports it (REPORTED; not re-checked across all repos).
 - **Authority matrix.** Evaluation (OBSERVE fusion, PERCEIVE gates), enforcement for actions routed through its single-use execution guard, evidence generation (hash-chained execution ledger and receipts, signed when a signer is configured). Admission is Governance_Gateway's and conservation is Conservation_Kernel's. It does not issue human grants (no identity registry or grant lifecycle) and does not authenticate people.
 - **Owns.** The orchestrator, execution guard, adapters, PERCEIVE and OBSERVE modules, and the execution ledger.
 - **Does not own.** Admission, conservation judgment, grants, or the extracted alpha, zeta, beta, delta spine (not imported here).
@@ -26,15 +26,16 @@ Statements of record from the owner. They add intent and process. They change no
 
 ## 1. Pipeline Position & Role
 
-**Orchestrator spanning Admission → Observation → Policy → Conservation → Execution → Audit.** This repo *is* the orchestrator path, in the sense defined in the Role section above: the path its own orchestrator runs when called, not a deployed service. α/ζ/β/δ are extracted, composable twins; they are **not imported here**.
+**Orchestrator spanning Observation → Policy → Conservation → Execution → Audit, with an optional Admission door in front that the caller opens.** This repo *is* the orchestrator path, in the sense defined in the Role section above: the path its own orchestrator runs when called, not a deployed service. α/ζ/β/δ are extracted, composable twins; they are **not imported here**.
 
 ```text
 Signals / artifacts
         │
         ▼
  ADMISSION (opt.)   Governance_Gateway          well-formed? scoped? digest ok?
-        │      (caller-side door, not run by       refusal → NOT_ADMITTED
-        │       the orchestrator itself)
+        │      (caller-side door; the orchestrator  refusal → NOT_ADMITTED
+        │       never calls it, it only re-checks   (from the adapter)
+        │       the seal it is handed)
         ▼
  OBSERVATION        observe_consolidated        evidence → fused regime / Keys
         │
@@ -131,7 +132,7 @@ From `CLAUDE_ARCHITECTURE_STATE.md` and `docs/audit/COMMERCIAL_RED_TEAM_2026-09-
 | Untyped orchestrator output | Commercial audit: result is an untyped dict. |
 | Actor registry / grant lifecycle | Provided (`actor_registry.py`, PR #110) and required by `production` for acknowledgements. Not provided: proof that a key belongs to the person it names, key rotation, multi-process writers. With HMAC keys the registry holds each signer's secret. |
 | sentinel_os / GSA-815 | Never imported. Diagrams that show them as chain stages are conceptual. |
-| Optional stages | CCC/fortress/Gateway/GEMS skipped if absent. A clone without extras is a shorter chain. |
+| Optional stages | CCC/fortress/GEMS stages are skipped if absent. Gateway is not a stage the orchestrator runs or skips: a caller who wants admission calls `GatewayAdmissionAdapter` first. A clone without extras is a shorter chain. |
 | Root guard | `root_admission.RootAdmission` makes the kernel register a root only after a CNS roster approves that document (needs the `cns` extra). The two examples (`demo_why.py`, `vertical_slice.py`) build the kernel with this guard, so they need the `cns` extra and stop at the start, naming the install command, without it. Test fixtures for other components still build the kernel with `allow_unguarded_roots=True`. Every kernel this repository builds also passes `root_admission.refuse_all_evidence` as its evidence guard, because the kernel (since the pin moved to `22764a4`) refuses to start without one; this package adds no evidence itself, so the guard accepts none, and a deployer who wants evidence passes their own. The approval proof is process-local, so it does not stop hostile code in the same process or mean anything to another process. |
 
 Reported (architecture state, not re-run): 610 passed / 5 skipped with all packs. That figure is out of date. EXECUTED 2026-11-17 at `b4f4c62`, Python 3.13, in a fresh environment with no sibling checkouts beside the repo: `pip install -r requirements.txt` (which is `pip install -e ".[test,chain,fortress]"`) then `pytest` gives 1,485 passed, 122 skipped, 5 expected failures (xfail) and none failed; every skip needs CNS. Re-run 2026-12-09 at `9106d3b` the same way, from a clone with no sibling checkouts beside it: 1,652 passed, 126 skipped, 5 expected failures (xfail) and none failed. With `requirements-demo.txt` installed as well and `OBSERVE_PERCEIVE_REQUIRE_CNS=1`, which is how CI's `cns` job runs, 1,751 passed, none skipped, 5 expected failures. The five expected failures are the missed or late detections in the Pediatric misses row. The suite also passed on a clock 120 days ahead, lint was clean, and `demo_why.py`, `vertical_slice.py` and the CNS demo ran to the end. Two modules that a run on 2026-11-15 could not run (`test_gems_governance_adapter.py` and `test_herald_ccc_adapter.py`) pass here: 38 passed. Those errors came from a shared environment, not from this repo: the adapters look for a sibling checkout before the installed package, and `pytest.ini` puts the parent folder on the import path, so a checkout beside the repo is used in place of the pin, and that run also had a newer CCC installed than the one pinned here (REPORTED by that run). Not run: GitHub CI, Python 3.11 and 3.12 (CI's versions). `pip install -e ".[test,chain,fortress]" && pytest`.
@@ -154,7 +155,8 @@ Duck-typed sentinel artifact with event time → orchestrator result dict + rece
 ## 7. Stack Integration Topology
 
 ```text
-                    ┌── Governance_Gateway (opt, extra `chain`)
+                    ┌── Governance_Gateway (opt, extra `chain`; used by the caller-side
+                    │     gateway_admission_adapter, not imported or called by the orchestrator)
                     ├── CCC (opt)
                     ├── GEMS @f7d40fc (opt; pinned, see pyproject)
                     └── fortress-kernel (opt, extra `fortress`)
