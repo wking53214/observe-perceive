@@ -1,6 +1,6 @@
 # observe-perceive
 
-**Hub of the governed action stack.** Version `1.3.0`. Python ≥ 3.11. Hard dependency: [`Conservation_Kernel`](https://github.com/wking53214/Conservation_Kernel) `@22764a4`. Optional extras: Gateway, CCC, GEMS (pinned to `f7d40fc`; see the GEMS pin row in section 4), fortress-kernel.
+**Hub of the governed action stack.** Version `1.3.0`. Python ≥ 3.11. Hard dependency: [`Conservation_Kernel`](https://github.com/wking53214/Conservation_Kernel) `@22764a4`. Optional extras: Gateway, CCC, CCCb, GEMS (pinned to `f7d40fc`; see the GEMS pin row in section 4), fortress-kernel, CNS.
 
 Pediatric sepsis monitoring is the **reference domain**, not the product boundary.
 
@@ -11,7 +11,7 @@ Pediatric sepsis monitoring is the **reference domain**, not the product boundar
 - **Owns.** The orchestrator, execution guard, adapters, PERCEIVE and OBSERVE modules, and the execution ledger.
 - **Does not own.** Admission, conservation judgment, grants, or the extracted alpha, zeta, beta, delta spine (not imported here).
 - **Depends on.** Hard: Conservation_Kernel (git pin in `pyproject.toml`). Optional extras: Gateway, CCC, CCCb, GEMS, fortress-kernel, CNS (pins in `pyproject.toml`).
-- **Depended on by.** UNKNOWN (not inspected here).
+- **Depended on by.** None found. A grep of the ≡TACK repository clones in one workspace on 2026-12-10 found no repository that installs or imports this package (INSPECTED). OBSERVE vendors copies of some of its files (see OBSERVE's `NOTICE`) and PERCEIVE keeps recovered copies; neither installs it.
 - **Fail behavior.** Closed on conservation REJECT, unissued, altered or replayed execution contexts, and a guarded PERCEIVE crash. PERCEIVE is advisory by default; the `strict` profile fails closed on policy. A clone without extras runs a shorter chain. **Bypass:** a caller who invokes the raw action function directly skips everything, and the key holder is not covered. `reconciler.py` makes that bypass visible after the fact: it joins the signed execution ledger against an effect log the deployer supplies and reports every effect with no matching authorization (and every authorization with no effect), raising a ticket for each. It detects; it does not prevent, and it is only as complete as the effect log, which must come from a source the caller cannot write to. Who may acknowledge such a ticket can be held to a live, signed role record (`actor_registry.py`). `python -m reconciler run` does this on a schedule: it prints each new violation that needs a person, keeps what it has raised in a state file, and exits 2 when a person is needed (including when the ledger does not verify or the effect log is missing).
 - **Fortress pin (resolved on main).** Until 2026-11-16 the `fortress` extra pinned fortress-kernel `4105ccb5`, which signed every audit record with a published default key. Main pinned `f5d15b2` from 2026-11-17, which counted any payload with a `signature` value as verified; since 2026-12-09 it pins `f21c634`, which checks an HMAC-SHA256 under a provenance key and, with no key, verifies nothing. The adapter takes its key from `audit_key` or `FORTRESS_AUDIT_KEY`, uses a random per-process key when neither is given, and in the `production` profile refuses a blank, short or published key (INSPECTED in `fortress_perceive_adapter.py`; `test_fortress_adapter_audit_key.py` passed in the run in section 4).
 
@@ -57,7 +57,7 @@ Signals / artifacts
         │
         ▼
  CUSTODY            ExecutionLedger + receipts  hash-chained JSONL
-                    CCC (optional)              recurrence memory
+                    CCC (caller-side)           recurrence memory, not run by the orchestrator
 ```
 
 `GovernanceOrchestrator` (`governance_orchestrator.py`, 1,389 lines on 2026-12-09) runs the chain. `governance_chain.verify_result` **re-derives commitments**; it does not trust stored strings.
@@ -95,7 +95,9 @@ Integrity ≠ authenticity: anyone in-process can recompute hashes. With a signe
 
 ### Adapters (vocabulary translation at seams)
 
-`gateway_admission_adapter` · `fortress_perceive_adapter` · `perceive_conservation_adapter` · `gsa815_observe_adapter` · `sentinel_perceive_adapter` · `gems_governance_adapter` · `herald_governance_adapter` · `approval_governance_adapter` · `tie_governance_adapter` · `orchestrator_ccc_adapter` · `conservation_gsa815_adapter`
+`gateway_admission_adapter` · `fortress_perceive_adapter` · `perceive_conservation_adapter` · `gsa815_observe_adapter` · `sentinel_perceive_adapter` · `gems_governance_adapter` · `herald_governance_adapter` · `approval_governance_adapter` · `tie_governance_adapter` · `orchestrator_ccc_adapter` · `conservation_gsa815_adapter` · `herald_ccc_adapter` · `cns_connector`
+
+The HERALD, TIE and approval seams read their inputs by shape and do not import those repositories; their tests use local stand-in classes.
 
 `approval_governance_adapter` has **no caller yet**: nothing in this repo or the rest of the stack feeds it records, so it does nothing until a caller is added. It was written for innovation_os approvals (that repo is retired) and is kept as a general seam for approval records, for example CCC decision records. It reads a record by shape and does not import its source. The rule that an approval with no named reviewer is not human review is built in.
 
@@ -105,7 +107,7 @@ Sibling checkout first, installed package second; tests skip when neither is pre
 
 ### Cassettes
 
-`cassette.py`, `pediatric_cassette.py`, `industrial_cassette.py`, `installed_cassettes.py`. Domain packs, not a published Cassette SDK.
+`cassette.py`, `pediatric_cassette.py`, `industrial_cassette.py`, `installed_cassettes.py`. Domain packs, not a published Cassette SDK. `industrial_cassette.py` and `installed_cassettes.py` are not in `py-modules` in `pyproject.toml`, so an installed package does not include them.
 
 ## 3. What It Does NOT Do / Non-Goals
 
@@ -126,16 +128,16 @@ From `CLAUDE_ARCHITECTURE_STATE.md` and `docs/audit/COMMERCIAL_RED_TEAM_2026-09-
 |---|---|
 | Dual spine | Extracted α-ζ-β-δ is not the orchestrator. Two decision stories. |
 | Advisory PERCEIVE default | Strict profile exists; default does not fail-closed on policy. |
-| Pediatric misses | Known missed/late detections and sensor-fault gaps filed as **skipped tests**. Not a clinical product. |
+| Pediatric misses | Known missed/late detections and sensor-fault gaps filed as **expected failures (xfail)** through `clinical_gaps.known_gap`; `test_detection_record.py` pins the exact set. Not a clinical product. |
 | GEMS pin | `f7d40fc` (GEMS PR #13; was `f70da70` before GEMS main's history was rewritten). The adapter uses GEMS' `GovernanceValidator`. GEMS `bb4cf40` deleted the classes the adapter used before, so the old pin `273aeea` is no longer used. That commit is now on GEMS main (INSPECTED 2026-11-19), so the re-pin is done. |
 | Key holder residual | Closure proven against external caller, file editor without the key, second process on shared ledger, restart. **Not** proven against the key holder, a callable invoked outside the orchestrator, or processes that do not share the file. |
 | Untyped orchestrator output | Commercial audit: result is an untyped dict. |
 | Actor registry / grant lifecycle | Provided (`actor_registry.py`, PR #110) and required by `production` for acknowledgements. Not provided: proof that a key belongs to the person it names, key rotation, multi-process writers. With HMAC keys the registry holds each signer's secret. |
 | sentinel_os / GSA-815 | Never imported. Diagrams that show them as chain stages are conceptual. |
-| Optional stages | CCC/fortress/GEMS stages are skipped if absent. Gateway is not a stage the orchestrator runs or skips: a caller who wants admission calls `GatewayAdmissionAdapter` first. A clone without extras is a shorter chain. |
+| Optional stages | fortress-kernel is the only optional stage the orchestrator runs (opt-in `fortress_controller`). Gateway is not a stage the orchestrator runs or skips: a caller who wants admission calls `GatewayAdmissionAdapter` first, and the orchestrator checks the sealed admission the caller passes in (`context["gateway_admission"]`). GEMS validation and CCC recording are also caller-side steps through their adapters, not run by the orchestrator. A clone without extras is a shorter chain. |
 | Root guard | `root_admission.RootAdmission` makes the kernel register a root only after a CNS roster approves that document (needs the `cns` extra). The two examples (`demo_why.py`, `vertical_slice.py`) build the kernel with this guard, so they need the `cns` extra and stop at the start, naming the install command, without it. Test fixtures for other components still build the kernel with `allow_unguarded_roots=True`. Every kernel this repository builds also passes `root_admission.refuse_all_evidence` as its evidence guard, because the kernel (since the pin moved to `22764a4`) refuses to start without one; this package adds no evidence itself, so the guard accepts none, and a deployer who wants evidence passes their own. The approval proof is process-local, so it does not stop hostile code in the same process or mean anything to another process. |
 
-Reported (architecture state, not re-run): 610 passed / 5 skipped with all packs. That figure is out of date. EXECUTED 2026-11-17 at `b4f4c62`, Python 3.13, in a fresh environment with no sibling checkouts beside the repo: `pip install -r requirements.txt` (which is `pip install -e ".[test,chain,fortress]"`) then `pytest` gives 1,485 passed, 122 skipped, 5 expected failures (xfail) and none failed; every skip needs CNS. Re-run 2026-12-09 at `9106d3b` the same way, from a clone with no sibling checkouts beside it: 1,652 passed, 126 skipped, 5 expected failures (xfail) and none failed. With `requirements-demo.txt` installed as well and `OBSERVE_PERCEIVE_REQUIRE_CNS=1`, which is how CI's `cns` job runs, 1,751 passed, none skipped, 5 expected failures. The five expected failures are the missed or late detections in the Pediatric misses row. The suite also passed on a clock 120 days ahead, lint was clean, and `demo_why.py`, `vertical_slice.py` and the CNS demo ran to the end. Two modules that a run on 2026-11-15 could not run (`test_gems_governance_adapter.py` and `test_herald_ccc_adapter.py`) pass here: 38 passed. Those errors came from a shared environment, not from this repo: the adapters look for a sibling checkout before the installed package, and `pytest.ini` puts the parent folder on the import path, so a checkout beside the repo is used in place of the pin, and that run also had a newer CCC installed than the one pinned here (REPORTED by that run). Not run: GitHub CI, Python 3.11 and 3.12 (CI's versions). `pip install -e ".[test,chain,fortress]" && pytest`.
+Reported (architecture state, not re-run): 610 passed / 5 skipped with all packs. That figure is out of date. EXECUTED 2026-11-17 at `b4f4c62`, Python 3.13, in a fresh environment with no sibling checkouts beside the repo: `pip install -r requirements.txt` (which is `pip install -e ".[test,chain,fortress]"`) then `pytest` gives 1,485 passed, 122 skipped, 5 expected failures (xfail) and none failed; every skip needs CNS. Re-run 2026-12-09 at `9106d3b` the same way, from a clone with no sibling checkouts beside it: 1,652 passed, 126 skipped, 5 expected failures (xfail) and none failed. On 2026-11-17, with `requirements-demo.txt` installed as well and `OBSERVE_PERCEIVE_REQUIRE_CNS=1`, which is how CI's `cns` job runs, 1,751 passed, none skipped, 5 expected failures. The five expected failures are the missed or late detections in the Pediatric misses row. The suite also passed on a clock 120 days ahead, lint was clean, and `demo_why.py`, `vertical_slice.py` and the CNS demo ran to the end. Two modules that a run on 2026-11-15 could not run (`test_gems_governance_adapter.py` and `test_herald_ccc_adapter.py`) pass here: 38 passed. Those errors came from a shared environment, not from this repo: the adapters look for a sibling checkout before the installed package, and `pytest.ini` puts the parent folder on the import path, so a checkout beside the repo is used in place of the pin, and that run also had a newer CCC installed than the one pinned here (REPORTED by that run). GitHub CI (Python 3.11 and 3.12) runs on each push to `main` and on pull requests: run 48410814065 on `61f4b19` (2026-12-09) passed all four jobs, with 1,652 passed, 115 skipped and 5 xfailed in job `test` and 1,973 passed, none skipped and 5 xfailed in job `cns` (counted from the job logs; every skip in job `test` names CNS). `pip install -e ".[test,chain,fortress]" && pytest`.
 
 ## 5. Core Invariants & Guarantees
 
@@ -157,9 +159,10 @@ Duck-typed sentinel artifact with event time → orchestrator result dict + rece
 ```text
                     ┌── Governance_Gateway (opt, extra `chain`; used by the caller-side
                     │     gateway_admission_adapter, not imported or called by the orchestrator)
-                    ├── CCC (opt)
+                    ├── CCC + CCCb (opt, extra `chain`; caller-side recording)
                     ├── GEMS @f7d40fc (opt; pinned, see pyproject)
-                    └── fortress-kernel (opt, extra `fortress`)
+                    ├── fortress-kernel (opt, extra `fortress`)
+                    └── CNS v4.4.0 (opt, extra `cns`; root admission and `production` need it)
 observe-perceive ───┤
                     ├── Conservation_Kernel @22764a4   HARD
                     ├── observe_consolidated + perceive_consolidated  (in-tree)
@@ -196,7 +199,7 @@ pip install -r requirements-demo.txt
 PYTHONPATH=. python examples/cns_governed_decision_demo.py
 ```
 
-`requirements-demo.txt` installs each library from the branch that carries its connector. Those are branch refs, not commit SHAs, and should be pinned once the branches are final. A recorded run is in `docs/CNS_GOVERNED_DECISION_DEMO.md`. The tests are in `test_cns_governed_decision_demo.py` and skip cleanly, with a reason, where CNS or a library is missing. CI's `cns` job installs `requirements-demo.txt` and sets `OBSERVE_PERCEIVE_REQUIRE_CNS=1`, which turns each of those skips into a failure.
+`requirements-demo.txt` installs each library at the commit that carries its connector, pinned to exact commits (CNS to the tag v4.4.0). A recorded run is in `docs/CNS_GOVERNED_DECISION_DEMO.md`. The tests are in `test_cns_governed_decision_demo.py` and skip cleanly, with a reason, where CNS or a library is missing. CI's `cns` job installs `requirements-demo.txt` and sets `OBSERVE_PERCEIVE_REQUIRE_CNS=1`, which turns each of those skips into a failure.
 
 Limits of the demo. The work is a stub, not a model. Two scenarios (a required library is missing) are simulated by leaving a slot empty; nothing stands in for the missing gate. The digests are tamper-evidence, not tamper-proofing: someone who rebuilds a verdict with a recomputed digest is not caught by the digest alone, and the demo shows that too.
 
