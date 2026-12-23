@@ -162,7 +162,7 @@ Duck-typed sentinel artifact with event time → orchestrator result dict + rece
                     ├── CCC + CCCb (opt, extra `chain`; caller-side recording)
                     ├── GEMS @f7d40fc (opt; pinned, see pyproject)
                     ├── fortress-kernel (opt, extra `fortress`)
-                    └── CNS v4.4.0 (opt, extra `cns`; root admission and `production` need it)
+                    └── CNS v4.5.1 (opt, extra `cns`; root admission and `production` need it)
 observe-perceive ───┤
                     ├── Conservation_Kernel @22764a4   HARD
                     ├── observe_consolidated + perceive_consolidated  (in-tree)
@@ -189,7 +189,7 @@ What `strict` guarantees: a kernel with a root guard, an executor guarded for th
 
 What it is not. It is a verdict-combining layer. It does not replace `GovernanceOrchestrator`, which stays hard-wired and unchanged, and it does not read the orchestrator's ledger or receipts. It only works with libraries that ship a CNS connector (a class that satisfies `cns.gate.Gate`). It makes no gate's judgment better: a library's PASS is "no objection", and the layer says nothing about whether the result is correct.
 
-What it needs. CNS, a public package on GitHub (installed here with no credentials on 2026-11-17, EXECUTED; this sentence used to say private), through the optional extra `cns` (pinned to the tag v4.4.0; `DecisionGuard`, which root admission needs, arrived in v2.2.0; `requirements-demo.txt` pins the same tag and installs the other libraries without their `[cns]` extras, whose pins at those commits are older and conflict). This repository imports CNS only when a pipeline is built or run. Without CNS, everything else here works as before and building a pipeline raises `CnsNotInstalled` with the install command. No runtime dependency was added.
+What it needs. CNS, a public package on GitHub (installed here with no credentials on 2026-11-17, EXECUTED; this sentence used to say private), through the optional extra `cns` (pinned to the tag v4.5.1; `DecisionGuard`, which root admission needs, arrived in v2.2.0; `requirements-demo.txt` pins the same tag and installs the other libraries without their `[cns]` extras, whose pins at those commits are older and conflict). This repository imports CNS only when a pipeline is built or run. Without CNS, everything else here works as before and building a pipeline raises `CnsNotInstalled` with the install command. No runtime dependency was added.
 
 Run the demo. It builds one pipeline from the real CNS gates of four libraries (governance_gateway and ccc before the work; dit and conservation_kernel on the result) and a stub work function, then runs eleven scenarios and prints every verdict, whether the work ran, and the final decision:
 
@@ -199,7 +199,7 @@ pip install -r requirements-demo.txt
 PYTHONPATH=. python examples/cns_governed_decision_demo.py
 ```
 
-`requirements-demo.txt` installs each library at the commit that carries its connector, pinned to exact commits (CNS to the tag v4.4.0). A recorded run is in `docs/CNS_GOVERNED_DECISION_DEMO.md`. The tests are in `test_cns_governed_decision_demo.py` and skip cleanly, with a reason, where CNS or a library is missing. CI's `cns` job installs `requirements-demo.txt` and sets `OBSERVE_PERCEIVE_REQUIRE_CNS=1`, which turns each of those skips into a failure.
+`requirements-demo.txt` installs each library at the commit that carries its connector, pinned to exact commits (CNS to the tag v4.5.1). A recorded run is in `docs/CNS_GOVERNED_DECISION_DEMO.md`. The tests are in `test_cns_governed_decision_demo.py` and skip cleanly, with a reason, where CNS or a library is missing. CI's `cns` job installs `requirements-demo.txt` and sets `OBSERVE_PERCEIVE_REQUIRE_CNS=1`, which turns each of those skips into a failure.
 
 Limits of the demo. The work is a stub, not a model. Two scenarios (a required library is missing) are simulated by leaving a slot empty; nothing stands in for the missing gate. The digests are tamper-evidence, not tamper-proofing: someone who rebuilds a verdict with a recomputed digest is not caught by the digest alone, and the demo shows that too.
 
