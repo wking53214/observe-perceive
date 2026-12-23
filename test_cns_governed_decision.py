@@ -46,7 +46,7 @@ HERE = Path(__file__).resolve().parent
 MODULE_PATH = HERE / "cns_governed_decision.py"
 PYPROJECT = HERE / "pyproject.toml"
 
-CNS_PIN = "v4.4.0"
+CNS_PIN = "v4.5.1"
 HINT = "pip install 'observe-perceive[cns] @ git+https://github.com/wking53214/observe-perceive.git@main'"
 
 
