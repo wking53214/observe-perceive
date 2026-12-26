@@ -38,10 +38,15 @@ dependencies = [
 # branch, so a fresh clone cannot check it out. The other pins are
 # the default-branch commits the full suite passed against on 2026-09-24. Bump
 # deliberately, and re-run the suite on the new SHA.
+# CCC and CCCb moved together on 2026-12-26: CCC from 4aa1826 (2026-10-07) to
+# 3fbb480 (2026-12-23), CCCb from 2391191 (2026-10-06) to 9419341 (2026-11-20),
+# the CCCb commit that CCC 3fbb480 names in its own `match` extra. The suite
+# gave the same counts before and after. requirements-demo.txt pins its own,
+# older CCC for the CNS demo, which does not run on current CCC yet.
 chain = [
-  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@4aa182659dee69efaaab7376c7eba3378eb670e2",
+  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@3fbb480953d912c6944b094d30950f40964e79b8",
   # CCCb: the text matcher current CCC requires before it records a finding.
-  "cccb @ git+https://github.com/wking53214/CCCb@23911917e25f48522da7318b2e250d119536591f",
+  "cccb @ git+https://github.com/wking53214/CCCb@9419341a45a3e4746c8e7bb19cd7d3cac1e210bc",
   "gems-infrastructure @ git+https://github.com/wking53214/GEMS@f7d40fc7c0a6b38b5a2d7073ee59a5686db65d8e",
   "governance-gateway @ git+https://github.com/wking53214/Governance_Gateway@c507be7279c4488f98404514fcea2c900c53168e",
 ]
