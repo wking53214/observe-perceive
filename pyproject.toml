@@ -39,7 +39,7 @@ dependencies = [
 # the default-branch commits the full suite passed against on 2026-09-24. Bump
 # deliberately, and re-run the suite on the new SHA.
 chain = [
-  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@4aa182659dee69efaaab7376c7eba3378eb670e2",
+  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@3fbb480953d912c6944b094d30950f40964e79b8",
   # CCCb: the text matcher current CCC requires before it records a finding.
   "cccb @ git+https://github.com/wking53214/CCCb@23911917e25f48522da7318b2e250d119536591f",
   "gems-infrastructure @ git+https://github.com/wking53214/GEMS@f7d40fc7c0a6b38b5a2d7073ee59a5686db65d8e",
