@@ -103,10 +103,15 @@ _SOURCE_RECORD = (
 
 
 def _regulated_world() -> Any:
-    """A new CCCSystem holding the human-established source record."""
+    """A new CCCSystem holding the human-established source record.
+
+    Current CCC refuses to be built without a write check and a human verifier
+    unless the caller says that is deliberate. This demo decides neither who may
+    write nor who the QA reviewer is, so it says so, as CCC's own demo does.
+    """
     from ccc import Actor, CCCSystem, EpistemicStatus
 
-    system = CCCSystem()
+    system = CCCSystem(allow_unguarded_writes=True, allow_unverified_humans=True)
     system.ingest(
         _SOURCE_RECORD,
         actor=Actor.human("qa-reviewer-117", "QA reviewer"),
