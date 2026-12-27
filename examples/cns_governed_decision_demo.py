@@ -122,7 +122,7 @@ class Plan:
     #: after it was sealed).
     source: str = "ok"
     #: ccc judges the status the assistant asks to file its summary under:
-    #: "ok" (INFERENCE), "refused" (HISTORICAL_RECORD) or "malformed" (not an
+    #: "ok" (UNKNOWN), "refused" (HISTORICAL_RECORD) or "malformed" (not an
     #: Attempt, so the real gate raises).
     filing: str = "ok"
     #: What the stub work writes: "ok", or "hedged" (a hedge word for dit).
