@@ -12,9 +12,10 @@
 # cannot change what gets installed.
 #
 # CNS comes from the one explicit line below, the tag v4.5.1 (commit 37e336a).
-# None of the libraries is installed with its [cns] extra. Each of these commits
-# has a [cns] extra that pins an older CNS (Governance Gateway, CCC, DIT and the
-# Conservation Kernel pin v2.2.0), and pip cannot install two
+# None of the libraries is installed with its [cns] extra. Three of these commits
+# have a [cns] extra that pins an older CNS (Governance Gateway and DIT pin
+# v2.2.0, the Conservation Kernel v4.1.0; CCC, moved to 3fbb480 on 2026-12-26,
+# pins v4.5.1 as this file does), and pip cannot install two
 # CNS versions: asking for the extra made the resolver fail on 2026-10-31
 # (cognitive-continuity-constitution[cns] needs cns 2.2.0, this file needs 3.0.0).
 # The extra only adds the cns dependency, which is already here, and each
