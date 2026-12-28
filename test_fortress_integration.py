@@ -58,6 +58,26 @@ class TestFortressEnergyMode:
         assert result.decision == "APPROVED"
         assert result.approval_confidence > 0.8
 
+    def test_an_error_spike_is_rejected_not_raised(self):
+        """A spike is refused and recorded; fortress-kernel before d5a373c raised OverflowError."""
+        adapter = FortressPerceiveAdapter(controller_mode="energy")
+
+        def decide(error):
+            return adapter.process_governance_request(
+                request_id="req-spike",
+                perceive_decision={"error_signal": error, "live_signal": 100.0},
+                artifact_content="Operation",
+                artifact_metadata={"origin": "sentinel-123"},
+            ).decision
+
+        for _ in range(20):
+            assert decide(5.0) == "APPROVED"
+        assert decide(10_000.0) == "REJECTED"
+        # The kernel's volatility window is ten readings: still refused until the spike leaves it.
+        assert [decide(5.0) for _ in range(10)] == ["REJECTED"] * 9 + ["APPROVED"]
+        assert len(adapter.get_audit_trail()) == 31
+        assert adapter.verify_audit_integrity()
+
     def test_high_error_rejects(self):
         """High error should have higher distortion."""
         adapter = FortressPerceiveAdapter(controller_mode="energy")
