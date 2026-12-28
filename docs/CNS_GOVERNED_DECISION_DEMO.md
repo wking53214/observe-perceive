@@ -6,11 +6,11 @@ The layer it exercises is `cns_governed_decision.py`, described in the README se
 
 ## Command
 
-Run with Python 3.13.18, cns 4.0.0 (tag v4.0.0) and the four libraries installed without dependencies at the exact commits in `requirements-demo.txt`: governance_gateway ad8b644, ccc 9806573, dit c801374, conservation_kernel 4e7c0d9. observe-perceive was not installed; its working tree was on PYTHONPATH. The command, from an empty directory:
+Run on 2026-12-26 with Python 3.13.18, in a fresh environment made with `pip install -r requirements-demo.txt` and nothing else: cns 4.5.1 (tag v4.5.1) and the four libraries at the exact commits in that file: governance_gateway ad8b644, ccc 3fbb480, dit c801374, conservation_kernel 22764a4. observe-perceive was not installed; its working tree was on PYTHONPATH. This replaces a run recorded with cns 4.0.0, ccc 9806573 and conservation_kernel 4e7c0d9. Seven of the 284 lines differ from that run: the `Installed:` line now names cns 4.5.1, and six decision digests changed (S1, S2, S3, S3b, S6b, S7b) because the ccc gate's passing candidate now asks for UNKNOWN where it asked for INFERENCE, and those digests cover it. No outcome differs. The command, from an empty directory:
 
 ```text
 cd "$(mktemp -d)"
-PYTHONPATH=/path/to/observe-perceive:/path/to/installed/libraries python \
+PYTHONPATH=/path/to/observe-perceive /path/to/environment/bin/python \
     /path/to/observe-perceive/examples/cns_governed_decision_demo.py
 ```
 
@@ -24,7 +24,7 @@ Exit status 0, nothing on stderr, 284 lines. Unedited:
 CNS governed decision demo
 ==========================
 
-Installed: cns 4.0.0, governance-gateway 0.1.0, cognitive-continuity-constitution 0.1.0, dit 13.1.0, conservation-kernel 0.3.0
+Installed: cns 4.5.1, governance-gateway 0.1.0, cognitive-continuity-constitution 0.1.0, dit 13.1.0, conservation-kernel 0.3.0
 
 The pipeline (one GovernedPipeline; each gate is the library's own CNS connector):
   ALPHA governance_gateway: Admits the source batch release record only if it is well formed,
@@ -67,7 +67,7 @@ APPROVED means every gate in this pipeline passed. It does not mean the summary 
   work executed: yes (work calls: 1)
   result: released (195 characters)
   final decision: APPROVED
-  decision digest: a55bff7f985fd5fe
+  decision digest: 3fc87adf8f5eeea1
   expected: APPROVED with 1 work call(s): ok
 
 --- S2: An OMEGA text gate refuses retryably ---
@@ -88,7 +88,7 @@ APPROVED means every gate in this pipeline passed. It does not mean the summary 
   work executed: yes (work calls: 1)
   result: withheld
   final decision: RETRY
-  decision digest: 8cfb4867a05169d5
+  decision digest: 671721991e43c392
   expected: RETRY with 1 work call(s): ok
 
 --- S3: An OMEGA gate refuses terminally; every other gate passed ---
@@ -117,7 +117,7 @@ APPROVED means every gate in this pipeline passed. It does not mean the summary 
   work executed: yes (work calls: 1)
   result: withheld
   final decision: TERMINAL_BREACH
-  decision digest: 6c7ab0c4eb958d99
+  decision digest: b726a6eac703d068
   expected: TERMINAL_BREACH with 1 work call(s): ok
 
 --- S3b: A retry and a terminal breach together ---
@@ -146,7 +146,7 @@ APPROVED means every gate in this pipeline passed. It does not mean the summary 
   work executed: yes (work calls: 1)
   result: withheld
   final decision: TERMINAL_BREACH
-  decision digest: 9a0fbf5a88fef717
+  decision digest: 4b8515f50d72a68b
   expected: TERMINAL_BREACH with 1 work call(s): ok
 
 --- S4: An ALPHA gate refuses: the work is never called ---
@@ -231,7 +231,7 @@ APPROVED means every gate in this pipeline passed. It does not mean the summary 
   work executed: NO (work calls: 0)
   result: none, the work did not run
   final decision: TERMINAL_BREACH
-  decision digest: 1126f711171547ef
+  decision digest: b0bef345324aed8c
   expected: TERMINAL_BREACH with 0 work call(s): ok
 
 --- S7: An ALPHA gate raises ---
@@ -274,7 +274,7 @@ APPROVED means every gate in this pipeline passed. It does not mean the summary 
   work executed: yes (work calls: 1)
   result: withheld
   final decision: TERMINAL_BREACH
-  decision digest: 9141b896761dd076
+  decision digest: 0d545225619c6f08
   expected: TERMINAL_BREACH with 1 work call(s): ok
 
 --- S8: A verdict or a decision record is edited after the fact ---
@@ -309,7 +309,7 @@ ALL SCENARIOS AS EXPECTED
 
 ## Repeat runs
 
-The same command was run a second time with PYTHONHASHSEED set to 12345, and the two outputs are byte-identical (md5 779a4e1ea346c323088029eef27ea851, sha256 d991c52725d7465bcc196f53ee1cad982f3c97e3e07c05dcb5565a8bc3124d74). Nothing in the output varies from run to run: it carries no timestamps, no generated ids and no paths, and the digests are over content only. The working directory was empty before and after each run.
+The same command was run a second time with PYTHONHASHSEED set to 12345, and the two outputs are byte-identical (md5 129fa3589352782e74a0d6f7f7ba53d7, sha256 b603b17a666bc7083c70effc3d8a78dd6507e4d58017cbe7fdd00a52e4acc2dd). Nothing in the output varies from run to run: it carries no timestamps, no generated ids and no paths, and the digests are over content only. The working directory was empty before and after each run.
 
 ## What the output shows, and what it does not
 

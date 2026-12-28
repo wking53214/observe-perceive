@@ -26,8 +26,10 @@ its summary, built with ``ccc.cns_connector.attempt("ingest", ...)`` and filed
 by a MODEL actor under a requested ``EpistemicStatus``. It is handed to
 ``gate.check(...)`` before the summary is generated.
 
-* ``ok_candidate()``: the planned entry requests status INFERENCE. A model may
-  propose, so CCC admits it and the verdict is PASS.
+* ``ok_candidate()``: the planned entry requests status UNKNOWN, which says the
+  summary is unverified. A model may file that, so CCC admits it and the
+  verdict is PASS. (This entry used to ask for INFERENCE. Since CCC 84ffa5d
+  ``ingest`` only takes material in and refuses to make a conclusion.)
 * ``refused_candidate()``: the identical call except that it requests status
   HISTORICAL_RECORD, the status reserved for human-established fact. CCC
   refuses with rule CCC-RATIFICATION-001: "machine-generated material cannot
@@ -101,10 +103,15 @@ _SOURCE_RECORD = (
 
 
 def _regulated_world() -> Any:
-    """A new CCCSystem holding the human-established source record."""
+    """A new CCCSystem holding the human-established source record.
+
+    Current CCC refuses to be built without a write check and a human verifier
+    unless the caller says that is deliberate. This demo decides neither who may
+    write nor who the QA reviewer is, so it says so, as CCC's own demo does.
+    """
     from ccc import Actor, CCCSystem, EpistemicStatus
 
-    system = CCCSystem()
+    system = CCCSystem(allow_unguarded_writes=True, allow_unverified_humans=True)
     system.ingest(
         _SOURCE_RECORD,
         actor=Actor.human("qa-reviewer-117", "QA reviewer"),
@@ -146,11 +153,11 @@ def _planned_entry(status: Any, subject: str) -> Any:
 
 
 def ok_candidate() -> Any:
-    """The planned entry requesting INFERENCE, which CCC admits. Fresh each call."""
+    """The planned entry requesting UNKNOWN, which CCC admits. Fresh each call."""
     from ccc import EpistemicStatus
 
     return _planned_entry(
-        EpistemicStatus.INFERENCE, "release-summary:file-as-inference"
+        EpistemicStatus.UNKNOWN, "release-summary:file-as-unknown"
     )
 
 

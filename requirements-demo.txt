@@ -12,9 +12,10 @@
 # cannot change what gets installed.
 #
 # CNS comes from the one explicit line below, the tag v4.5.1 (commit 37e336a).
-# None of the libraries is installed with its [cns] extra. Each of these commits
-# has a [cns] extra that pins an older CNS (Governance Gateway, CCC, DIT and the
-# Conservation Kernel pin v2.2.0), and pip cannot install two
+# None of the libraries is installed with its [cns] extra. Three of these commits
+# have a [cns] extra that pins an older CNS (Governance Gateway and DIT pin
+# v2.2.0, the Conservation Kernel v4.1.0; CCC, moved to 3fbb480 on 2026-12-26,
+# pins v4.5.1 as this file does), and pip cannot install two
 # CNS versions: asking for the extra made the resolver fail on 2026-10-31
 # (cognitive-continuity-constitution[cns] needs cns 2.2.0, this file needs 3.0.0).
 # The extra only adds the cns dependency, which is already here, and each
@@ -26,6 +27,6 @@
 
 cns @ git+https://github.com/wking53214/CNS.git@v4.5.1
 governance-gateway @ git+https://github.com/wking53214/governance_gateway.git@ad8b644ca2edffc2b2de5e30e54f0157c288d925
-cognitive-continuity-constitution @ git+https://github.com/wking53214/ccc.git@98065733ee1afa22dc80db3c8dcfd0e1a3094909
+cognitive-continuity-constitution @ git+https://github.com/wking53214/ccc.git@3fbb480953d912c6944b094d30950f40964e79b8
 dit @ git+https://github.com/wking53214/dit.git@c801374757411f0975a71d1b794f2711d680985e
 conservation-kernel @ git+https://github.com/wking53214/conservation_kernel.git@22764a439b8bcba9d9fcb2595ba249b44992d613
