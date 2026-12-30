@@ -48,7 +48,7 @@ chain = [
   # CCCb: the text matcher current CCC requires before it records a finding.
   "cccb @ git+https://github.com/wking53214/CCCb@9419341a45a3e4746c8e7bb19cd7d3cac1e210bc",
   "gems-infrastructure @ git+https://github.com/wking53214/GEMS@f7d40fc7c0a6b38b5a2d7073ee59a5686db65d8e",
-  "governance-gateway @ git+https://github.com/wking53214/Governance_Gateway@c507be7279c4488f98404514fcea2c900c53168e",
+  "governance-gateway @ git+https://github.com/wking53214/Governance_Gateway@70092f94ed69c056c888f81c4ea795345f822940",
 ]
 # Opt-in strict stage; numpy comes in through its own metadata.
 # Pinned to fortress-kernel d5a373c (2026-12-28, fortress-kernel PR #33). The
