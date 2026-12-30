@@ -43,6 +43,9 @@ dependencies = [
 # the CCCb commit that CCC 3fbb480 names in its own `match` extra. The suite
 # gave the same counts before and after. requirements-demo.txt pins the same
 # CCC commit for the CNS demo (moved there on 2026-12-26 as well).
+# 2026-12-30: Governance_Gateway moved to 70092f9, CCC to e5deacb and (in
+# dependencies above) Conservation_Kernel to 2fb3f3e. requirements-demo.txt was
+# not moved. GEMS stays: its newer commits require an older kernel.
 chain = [
   "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@e5deacb12230d094d31773991c4fe6315cf141fc",
   # CCCb: the text matcher current CCC requires before it records a finding.
