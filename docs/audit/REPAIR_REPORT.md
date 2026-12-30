@@ -34,7 +34,7 @@ observe-perceive; no other repository was modified.
 | N13 | The success path was the only path without an `audit_chain` key | final return |
 | N14 | The Gateway-admitted path could not reach OBSERVE: `govern_admitted` had no way to pass vitals, so every production entry point ran with OBSERVE skipped | `gateway_admission_adapter.py` |
 | A8 | Two HMAC audit logs were tracked and grew on every test run | `augur_audit.log`, `fortress_audit.log` |
-| A9 | `pytest.ini` carried an inert `env =` block; one test hard-coded `/home/wking53214/CCC` | `pytest.ini`, `test_orchestrator_ccc_adapter.py:23` |
+| A9 | `pytest.ini` carried an inert `env =` block; one test hard-coded `~/CCC` | `pytest.ini`, `test_orchestrator_ccc_adapter.py:23` |
 
 ## 2. What was repaired
 

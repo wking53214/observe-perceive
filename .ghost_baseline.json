@@ -7,7 +7,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_conservation_adapter.py",
+      "file": "perceive_conservation_adapter.py",
       "line_end": null,
       "line_start": null,
       "related_files": [],
@@ -28,7 +28,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/sentinel_perceive_adapter.py",
+      "file": "sentinel_perceive_adapter.py",
       "line_end": null,
       "line_start": null,
       "related_files": [],
@@ -49,7 +49,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/clinical_governance_system.py",
+      "file": "clinical_governance_system.py",
       "line_end": 247,
       "line_start": 155,
       "related_files": [],
@@ -70,7 +70,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 186,
       "line_start": 50,
       "related_files": [],
@@ -91,7 +91,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 1343,
       "line_start": 1234,
       "related_files": [],
@@ -112,7 +112,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_conservation_adapter.py",
+      "file": "perceive_conservation_adapter.py",
       "line_end": 116,
       "line_start": 30,
       "related_files": [],
@@ -133,7 +133,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 1045,
       "line_start": 937,
       "related_files": [],
@@ -154,11 +154,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_adversarial_sensor_faults.py",
+      "file": "test_adversarial_sensor_faults.py",
       "line_end": 52,
       "line_start": 45,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_adversarial_sensor_faults.py"
+        "test_adversarial_sensor_faults.py"
       ],
       "snippet": null
     },
@@ -177,12 +177,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_deterioration_simulator.py",
+      "file": "test_deterioration_simulator.py",
       "line_end": 37,
       "line_start": 26,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_deterioration_simulator.py",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_deterioration_simulator.py"
+        "test_deterioration_simulator.py",
+        "test_deterioration_simulator.py"
       ],
       "snippet": null
     },
@@ -201,11 +201,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 643,
       "line_start": 630,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py"
+        "test_observe_consolidated.py"
       ],
       "snippet": null
     },
@@ -224,11 +224,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 270,
       "line_start": 261,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py"
+        "test_perceive_consolidated.py"
       ],
       "snippet": null
     },
@@ -247,12 +247,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/adversarial_sensor_faults.py",
+      "file": "adversarial_sensor_faults.py",
       "line_end": 280,
       "line_start": 280,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/adversarial_sensor_faults.py:281-281",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/adversarial_sensor_faults.py:282-282"
+        "adversarial_sensor_faults.py:281-281",
+        "adversarial_sensor_faults.py:282-282"
       ],
       "snippet": null
     },
@@ -271,12 +271,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/capacity_planning.py",
+      "file": "capacity_planning.py",
       "line_end": 232,
       "line_start": 232,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/capacity_planning.py:233-233",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/capacity_planning.py:234-234"
+        "capacity_planning.py:233-233",
+        "capacity_planning.py:234-234"
       ],
       "snippet": null
     },
@@ -295,12 +295,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/fda_510k_checklist.py",
+      "file": "fda_510k_checklist.py",
       "line_end": 262,
       "line_start": 262,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/fda_510k_checklist.py:263-263",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/fda_510k_checklist.py:264-264"
+        "fda_510k_checklist.py:263-263",
+        "fda_510k_checklist.py:264-264"
       ],
       "snippet": null
     },
@@ -319,11 +319,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 86,
       "line_start": 86,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/governance_orchestrator.py:163-163"
+        "governance_orchestrator.py:163-163"
       ],
       "snippet": null
     },
@@ -342,11 +342,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py",
+      "file": "kalman_trajectory.py",
       "line_end": 93,
       "line_start": 93,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py:94-94"
+        "kalman_trajectory.py:94-94"
       ],
       "snippet": null
     },
@@ -365,11 +365,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py",
+      "file": "kalman_trajectory.py",
       "line_end": 96,
       "line_start": 96,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py:112-112"
+        "kalman_trajectory.py:112-112"
       ],
       "snippet": null
     },
@@ -388,11 +388,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py",
+      "file": "kalman_trajectory.py",
       "line_end": 105,
       "line_start": 105,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py:106-106"
+        "kalman_trajectory.py:106-106"
       ],
       "snippet": null
     },
@@ -411,11 +411,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py",
+      "file": "kalman_trajectory.py",
       "line_end": 110,
       "line_start": 110,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/kalman_trajectory.py:111-111"
+        "kalman_trajectory.py:111-111"
       ],
       "snippet": null
     },
@@ -434,11 +434,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 211,
       "line_start": 211,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:220-220"
+        "observe_consolidated.py:220-220"
       ],
       "snippet": null
     },
@@ -457,11 +457,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 310,
       "line_start": 310,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:325-325"
+        "observe_consolidated.py:325-325"
       ],
       "snippet": null
     },
@@ -480,12 +480,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 314,
       "line_start": 314,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:317-317",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:321-321"
+        "observe_consolidated.py:317-317",
+        "observe_consolidated.py:321-321"
       ],
       "snippet": null
     },
@@ -504,11 +504,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 355,
       "line_start": 355,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:356-356"
+        "observe_consolidated.py:356-356"
       ],
       "snippet": null
     },
@@ -527,11 +527,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 368,
       "line_start": 368,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:372-372"
+        "observe_consolidated.py:372-372"
       ],
       "snippet": null
     },
@@ -550,11 +550,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 409,
       "line_start": 409,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:430-430"
+        "observe_consolidated.py:430-430"
       ],
       "snippet": null
     },
@@ -573,13 +573,13 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 410,
       "line_start": 410,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:416-416",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:425-425",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:431-431"
+        "observe_consolidated.py:416-416",
+        "observe_consolidated.py:425-425",
+        "observe_consolidated.py:431-431"
       ],
       "snippet": null
     },
@@ -598,12 +598,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 411,
       "line_start": 411,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:420-420",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:432-432"
+        "observe_consolidated.py:420-420",
+        "observe_consolidated.py:432-432"
       ],
       "snippet": null
     },
@@ -622,11 +622,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 417,
       "line_start": 417,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:426-426"
+        "observe_consolidated.py:426-426"
       ],
       "snippet": null
     },
@@ -645,11 +645,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 476,
       "line_start": 476,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:485-485"
+        "observe_consolidated.py:485-485"
       ],
       "snippet": null
     },
@@ -668,11 +668,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 477,
       "line_start": 477,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:486-486"
+        "observe_consolidated.py:486-486"
       ],
       "snippet": null
     },
@@ -691,11 +691,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 479,
       "line_start": 479,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:488-488"
+        "observe_consolidated.py:488-488"
       ],
       "snippet": null
     },
@@ -714,12 +714,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 524,
       "line_start": 522,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:527-529",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:532-534"
+        "observe_consolidated.py:527-529",
+        "observe_consolidated.py:532-534"
       ],
       "snippet": null
     },
@@ -738,11 +738,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 544,
       "line_start": 544,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:547-547"
+        "observe_consolidated.py:547-547"
       ],
       "snippet": null
     },
@@ -761,11 +761,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 714,
       "line_start": 714,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:715-715"
+        "observe_consolidated.py:715-715"
       ],
       "snippet": null
     },
@@ -784,11 +784,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py",
+      "file": "observe_consolidated.py",
       "line_end": 812,
       "line_start": 812,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/observe_consolidated.py:830-830"
+        "observe_consolidated.py:830-830"
       ],
       "snippet": null
     },
@@ -807,11 +807,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 151,
       "line_start": 151,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:155-155"
+        "perceive_consolidated.py:155-155"
       ],
       "snippet": null
     },
@@ -830,12 +830,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 152,
       "line_start": 152,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:156-156",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:160-160"
+        "perceive_consolidated.py:156-156",
+        "perceive_consolidated.py:160-160"
       ],
       "snippet": null
     },
@@ -854,11 +854,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 186,
       "line_start": 186,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:188-188"
+        "perceive_consolidated.py:188-188"
       ],
       "snippet": null
     },
@@ -877,11 +877,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 187,
       "line_start": 187,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:189-189"
+        "perceive_consolidated.py:189-189"
       ],
       "snippet": null
     },
@@ -900,12 +900,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 214,
       "line_start": 214,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:216-216",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:218-218"
+        "perceive_consolidated.py:216-216",
+        "perceive_consolidated.py:218-218"
       ],
       "snippet": null
     },
@@ -924,11 +924,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 245,
       "line_start": 245,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:249-249"
+        "perceive_consolidated.py:249-249"
       ],
       "snippet": null
     },
@@ -947,11 +947,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 395,
       "line_start": 395,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:407-407"
+        "perceive_consolidated.py:407-407"
       ],
       "snippet": null
     },
@@ -970,11 +970,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 804,
       "line_start": 804,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:805-805"
+        "perceive_consolidated.py:805-805"
       ],
       "snippet": null
     },
@@ -993,11 +993,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 816,
       "line_start": 816,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/perceive_consolidated.py:817-817"
+        "perceive_consolidated.py:817-817"
       ],
       "snippet": null
     },
@@ -1016,11 +1016,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/reserve_control.py",
+      "file": "reserve_control.py",
       "line_end": 95,
       "line_start": 95,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/reserve_control.py:106-106"
+        "reserve_control.py:106-106"
       ],
       "snippet": null
     },
@@ -1039,11 +1039,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_clinical_governance_system.py",
+      "file": "test_clinical_governance_system.py",
       "line_end": 60,
       "line_start": 60,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_clinical_governance_system.py:61-61"
+        "test_clinical_governance_system.py:61-61"
       ],
       "snippet": null
     },
@@ -1062,11 +1062,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_clinical_governance_system.py",
+      "file": "test_clinical_governance_system.py",
       "line_end": 152,
       "line_start": 152,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_clinical_governance_system.py:153-153"
+        "test_clinical_governance_system.py:153-153"
       ],
       "snippet": null
     },
@@ -1085,11 +1085,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_compliance_exporters.py",
+      "file": "test_compliance_exporters.py",
       "line_end": 250,
       "line_start": 250,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_compliance_exporters.py:251-251"
+        "test_compliance_exporters.py:251-251"
       ],
       "snippet": null
     },
@@ -1108,11 +1108,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_kalman_trajectory.py",
+      "file": "test_kalman_trajectory.py",
       "line_end": 44,
       "line_start": 44,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_kalman_trajectory.py:45-45"
+        "test_kalman_trajectory.py:45-45"
       ],
       "snippet": null
     },
@@ -1131,11 +1131,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 119,
       "line_start": 119,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py:120-120"
+        "test_observe_consolidated.py:120-120"
       ],
       "snippet": null
     },
@@ -1154,11 +1154,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 121,
       "line_start": 121,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py:122-122"
+        "test_observe_consolidated.py:122-122"
       ],
       "snippet": null
     },
@@ -1177,11 +1177,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 294,
       "line_start": 294,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py:295-295"
+        "test_observe_consolidated.py:295-295"
       ],
       "snippet": null
     },
@@ -1200,11 +1200,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 401,
       "line_start": 401,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py:405-405"
+        "test_observe_consolidated.py:405-405"
       ],
       "snippet": null
     },
@@ -1223,11 +1223,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 429,
       "line_start": 429,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py:434-434"
+        "test_observe_consolidated.py:434-434"
       ],
       "snippet": null
     },
@@ -1246,11 +1246,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 689,
       "line_start": 689,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py:692-692"
+        "test_observe_consolidated.py:692-692"
       ],
       "snippet": null
     },
@@ -1269,11 +1269,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 825,
       "line_start": 825,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_observe_consolidated.py:826-826"
+        "test_observe_consolidated.py:826-826"
       ],
       "snippet": null
     },
@@ -1292,11 +1292,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 361,
       "line_start": 361,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py:362-362"
+        "test_perceive_consolidated.py:362-362"
       ],
       "snippet": null
     },
@@ -1315,12 +1315,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 520,
       "line_start": 520,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py:521-521",
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py:522-522"
+        "test_perceive_consolidated.py:521-521",
+        "test_perceive_consolidated.py:522-522"
       ],
       "snippet": null
     },
@@ -1339,11 +1339,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 626,
       "line_start": 626,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py:627-627"
+        "test_perceive_consolidated.py:627-627"
       ],
       "snippet": null
     },
@@ -1362,11 +1362,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 659,
       "line_start": 659,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py:661-661"
+        "test_perceive_consolidated.py:661-661"
       ],
       "snippet": null
     },
@@ -1385,11 +1385,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 674,
       "line_start": 674,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py:676-676"
+        "test_perceive_consolidated.py:676-676"
       ],
       "snippet": null
     },
@@ -1408,11 +1408,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 675,
       "line_start": 675,
       "related_files": [
-        "/tmp/claude-1000/-home-wking53214/f7f86960-5cd3-4e63-a084-1fe153210437/scratchpad/ghost_survey/clones/observe-perceive/test_perceive_consolidated.py:677-677"
+        "test_perceive_consolidated.py:677-677"
       ],
       "snippet": null
     },
@@ -1431,7 +1431,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/fortress_perceive_adapter.py",
+      "file": "fortress_perceive_adapter.py",
       "line_end": 217,
       "line_start": 126,
       "related_files": [],
@@ -1452,7 +1452,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 358,
       "line_start": 92,
       "related_files": [],
@@ -1473,7 +1473,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/orchestrator_ccc_adapter.py",
+      "file": "orchestrator_ccc_adapter.py",
       "line_end": 262,
       "line_start": 106,
       "related_files": [],
@@ -1494,7 +1494,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_conservation_adapter.py",
+      "file": "perceive_conservation_adapter.py",
       "line_end": 184,
       "line_start": 45,
       "related_files": [],
@@ -1515,7 +1515,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 1097,
       "line_start": 975,
       "related_files": [],
@@ -1536,11 +1536,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_fortress_in_chain.py",
+      "file": "test_fortress_in_chain.py",
       "line_end": 48,
       "line_start": 40,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_perceive_seam.py"
+        "test_perceive_seam.py"
       ],
       "snippet": null
     },
@@ -1559,14 +1559,14 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_gateway_admission_adapter.py",
+      "file": "test_gateway_admission_adapter.py",
       "line_end": 97,
       "line_start": 91,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_gems_governance_adapter.py",
-        "/home/wking53214/observe-perceive/test_herald_governance_adapter.py",
-        "/home/wking53214/observe-perceive/test_approval_governance_adapter.py",
-        "/home/wking53214/observe-perceive/test_tie_governance_adapter.py"
+        "test_gems_governance_adapter.py",
+        "test_herald_governance_adapter.py",
+        "test_approval_governance_adapter.py",
+        "test_tie_governance_adapter.py"
       ],
       "snippet": null
     },
@@ -1585,11 +1585,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_gems_governance_adapter.py",
+      "file": "test_gems_governance_adapter.py",
       "line_end": 160,
       "line_start": 153,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_gems_governance_adapter.py"
+        "test_gems_governance_adapter.py"
       ],
       "snippet": null
     },
@@ -1608,11 +1608,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 646,
       "line_start": 633,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py"
+        "test_observe_consolidated.py"
       ],
       "snippet": null
     },
@@ -1631,11 +1631,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 269,
       "line_start": 260,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_perceive_consolidated.py"
+        "test_perceive_consolidated.py"
       ],
       "snippet": null
     },
@@ -1654,12 +1654,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/adversarial_sensor_faults.py",
+      "file": "adversarial_sensor_faults.py",
       "line_end": 279,
       "line_start": 279,
       "related_files": [
-        "/home/wking53214/observe-perceive/adversarial_sensor_faults.py:280-280",
-        "/home/wking53214/observe-perceive/adversarial_sensor_faults.py:281-281"
+        "adversarial_sensor_faults.py:280-280",
+        "adversarial_sensor_faults.py:281-281"
       ],
       "snippet": null
     },
@@ -1678,12 +1678,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/capacity_planning.py",
+      "file": "capacity_planning.py",
       "line_end": 231,
       "line_start": 231,
       "related_files": [
-        "/home/wking53214/observe-perceive/capacity_planning.py:232-232",
-        "/home/wking53214/observe-perceive/capacity_planning.py:233-233"
+        "capacity_planning.py:232-232",
+        "capacity_planning.py:233-233"
       ],
       "snippet": null
     },
@@ -1702,12 +1702,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/gems_governance_adapter.py",
+      "file": "gems_governance_adapter.py",
       "line_end": 157,
       "line_start": 157,
       "related_files": [
-        "/home/wking53214/observe-perceive/gems_governance_adapter.py:158-158",
-        "/home/wking53214/observe-perceive/gems_governance_adapter.py:159-159"
+        "gems_governance_adapter.py:158-158",
+        "gems_governance_adapter.py:159-159"
       ],
       "snippet": null
     },
@@ -1726,12 +1726,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/gems_governance_adapter.py",
+      "file": "gems_governance_adapter.py",
       "line_end": 148,
       "line_start": 148,
       "related_files": [
-        "/home/wking53214/observe-perceive/gems_governance_adapter.py:149-149",
-        "/home/wking53214/observe-perceive/gems_governance_adapter.py:150-150"
+        "gems_governance_adapter.py:149-149",
+        "gems_governance_adapter.py:150-150"
       ],
       "snippet": null
     },
@@ -1750,11 +1750,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 77,
       "line_start": 77,
       "related_files": [
-        "/home/wking53214/observe-perceive/governance_orchestrator.py:88-88"
+        "governance_orchestrator.py:88-88"
       ],
       "snippet": null
     },
@@ -1773,11 +1773,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 128,
       "line_start": 128,
       "related_files": [
-        "/home/wking53214/observe-perceive/governance_orchestrator.py:331-331"
+        "governance_orchestrator.py:331-331"
       ],
       "snippet": null
     },
@@ -1796,11 +1796,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 174,
       "line_start": 174,
       "related_files": [
-        "/home/wking53214/observe-perceive/governance_orchestrator.py:324-324"
+        "governance_orchestrator.py:324-324"
       ],
       "snippet": null
     },
@@ -1819,11 +1819,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/orchestrator_ccc_adapter.py",
+      "file": "orchestrator_ccc_adapter.py",
       "line_end": 120,
       "line_start": 120,
       "related_files": [
-        "/home/wking53214/observe-perceive/orchestrator_ccc_adapter.py:121-121"
+        "orchestrator_ccc_adapter.py:121-121"
       ],
       "snippet": null
     },
@@ -1842,11 +1842,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 155,
       "line_start": 155,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:159-159"
+        "perceive_consolidated.py:159-159"
       ],
       "snippet": null
     },
@@ -1865,12 +1865,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 156,
       "line_start": 156,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:160-160",
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:164-164"
+        "perceive_consolidated.py:160-160",
+        "perceive_consolidated.py:164-164"
       ],
       "snippet": null
     },
@@ -1889,11 +1889,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 190,
       "line_start": 190,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:192-192"
+        "perceive_consolidated.py:192-192"
       ],
       "snippet": null
     },
@@ -1912,11 +1912,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 191,
       "line_start": 191,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:193-193"
+        "perceive_consolidated.py:193-193"
       ],
       "snippet": null
     },
@@ -1935,12 +1935,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 218,
       "line_start": 218,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:220-220",
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:222-222"
+        "perceive_consolidated.py:220-220",
+        "perceive_consolidated.py:222-222"
       ],
       "snippet": null
     },
@@ -1959,11 +1959,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 249,
       "line_start": 249,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:253-253"
+        "perceive_consolidated.py:253-253"
       ],
       "snippet": null
     },
@@ -1982,11 +1982,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 419,
       "line_start": 419,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:431-431"
+        "perceive_consolidated.py:431-431"
       ],
       "snippet": null
     },
@@ -2005,11 +2005,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 828,
       "line_start": 828,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:829-829"
+        "perceive_consolidated.py:829-829"
       ],
       "snippet": null
     },
@@ -2028,11 +2028,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 840,
       "line_start": 840,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:841-841"
+        "perceive_consolidated.py:841-841"
       ],
       "snippet": null
     },
@@ -2051,11 +2051,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_clinical_governance_system.py",
+      "file": "test_clinical_governance_system.py",
       "line_end": 58,
       "line_start": 58,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_clinical_governance_system.py:59-59"
+        "test_clinical_governance_system.py:59-59"
       ],
       "snippet": null
     },
@@ -2074,11 +2074,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_clinical_governance_system.py",
+      "file": "test_clinical_governance_system.py",
       "line_end": 150,
       "line_start": 150,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_clinical_governance_system.py:151-151"
+        "test_clinical_governance_system.py:151-151"
       ],
       "snippet": null
     },
@@ -2097,11 +2097,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_fortress_in_chain.py",
+      "file": "test_fortress_in_chain.py",
       "line_end": 106,
       "line_start": 106,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_fortress_in_chain.py:110-110"
+        "test_fortress_in_chain.py:110-110"
       ],
       "snippet": null
     },
@@ -2120,12 +2120,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_fortress_integration.py",
+      "file": "test_fortress_integration.py",
       "line_end": 173,
       "line_start": 173,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_fortress_integration.py:180-180",
-        "/home/wking53214/observe-perceive/test_fortress_integration.py:187-187"
+        "test_fortress_integration.py:180-180",
+        "test_fortress_integration.py:187-187"
       ],
       "snippet": null
     },
@@ -2144,11 +2144,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_gems_governance_adapter.py",
+      "file": "test_gems_governance_adapter.py",
       "line_end": 186,
       "line_start": 186,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_gems_governance_adapter.py:189-189"
+        "test_gems_governance_adapter.py:189-189"
       ],
       "snippet": null
     },
@@ -2167,11 +2167,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_approval_governance_adapter.py",
+      "file": "test_approval_governance_adapter.py",
       "line_end": 124,
       "line_start": 124,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_approval_governance_adapter.py:127-127"
+        "test_approval_governance_adapter.py:127-127"
       ],
       "snippet": null
     },
@@ -2190,11 +2190,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 118,
       "line_start": 118,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py:119-119"
+        "test_observe_consolidated.py:119-119"
       ],
       "snippet": null
     },
@@ -2213,11 +2213,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 120,
       "line_start": 120,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py:121-121"
+        "test_observe_consolidated.py:121-121"
       ],
       "snippet": null
     },
@@ -2236,11 +2236,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 293,
       "line_start": 293,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py:294-294"
+        "test_observe_consolidated.py:294-294"
       ],
       "snippet": null
     },
@@ -2259,11 +2259,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 400,
       "line_start": 400,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py:404-404"
+        "test_observe_consolidated.py:404-404"
       ],
       "snippet": null
     },
@@ -2282,11 +2282,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 428,
       "line_start": 428,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py:433-433"
+        "test_observe_consolidated.py:433-433"
       ],
       "snippet": null
     },
@@ -2305,11 +2305,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 692,
       "line_start": 692,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py:695-695"
+        "test_observe_consolidated.py:695-695"
       ],
       "snippet": null
     },
@@ -2328,11 +2328,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_observe_consolidated.py",
+      "file": "test_observe_consolidated.py",
       "line_end": 828,
       "line_start": 828,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_observe_consolidated.py:829-829"
+        "test_observe_consolidated.py:829-829"
       ],
       "snippet": null
     },
@@ -2351,11 +2351,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_orchestrator_ccc_adapter.py",
+      "file": "test_orchestrator_ccc_adapter.py",
       "line_end": 220,
       "line_start": 220,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_orchestrator_ccc_adapter.py:225-225"
+        "test_orchestrator_ccc_adapter.py:225-225"
       ],
       "snippet": null
     },
@@ -2374,11 +2374,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 360,
       "line_start": 360,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_perceive_consolidated.py:361-361"
+        "test_perceive_consolidated.py:361-361"
       ],
       "snippet": null
     },
@@ -2397,12 +2397,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 519,
       "line_start": 519,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_perceive_consolidated.py:520-520",
-        "/home/wking53214/observe-perceive/test_perceive_consolidated.py:521-521"
+        "test_perceive_consolidated.py:520-520",
+        "test_perceive_consolidated.py:521-521"
       ],
       "snippet": null
     },
@@ -2421,11 +2421,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 625,
       "line_start": 625,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_perceive_consolidated.py:626-626"
+        "test_perceive_consolidated.py:626-626"
       ],
       "snippet": null
     },
@@ -2444,11 +2444,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 658,
       "line_start": 658,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_perceive_consolidated.py:660-660"
+        "test_perceive_consolidated.py:660-660"
       ],
       "snippet": null
     },
@@ -2467,11 +2467,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_perceive_consolidated.py",
+      "file": "test_perceive_consolidated.py",
       "line_end": 673,
       "line_start": 673,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_perceive_consolidated.py:675-675"
+        "test_perceive_consolidated.py:675-675"
       ],
       "snippet": null
     },
@@ -2490,11 +2490,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_tie_governance_adapter.py",
+      "file": "test_tie_governance_adapter.py",
       "line_end": 172,
       "line_start": 172,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_tie_governance_adapter.py:173-173"
+        "test_tie_governance_adapter.py:173-173"
       ],
       "snippet": null
     },
@@ -2513,7 +2513,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/RED_TEAM_REPORT.md",
+      "file": "RED_TEAM_REPORT.md",
       "line_end": 190,
       "line_start": 190,
       "related_files": [],
@@ -2534,7 +2534,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/RED_TEAM_REPORT.md",
+      "file": "RED_TEAM_REPORT.md",
       "line_end": 190,
       "line_start": 190,
       "related_files": [],
@@ -2555,7 +2555,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 110,
       "line_start": 21,
       "related_files": [],
@@ -2576,7 +2576,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 456,
       "line_start": 112,
       "related_files": [],
@@ -2597,7 +2597,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_conservation_adapter.py",
+      "file": "perceive_conservation_adapter.py",
       "line_end": 211,
       "line_start": 61,
       "related_files": [],
@@ -2618,7 +2618,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 1122,
       "line_start": 980,
       "related_files": [],
@@ -2639,12 +2639,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/fda_510k_checklist.py",
+      "file": "fda_510k_checklist.py",
       "line_end": 285,
       "line_start": 285,
       "related_files": [
-        "/home/wking53214/observe-perceive/fda_510k_checklist.py:286-286",
-        "/home/wking53214/observe-perceive/fda_510k_checklist.py:287-287"
+        "fda_510k_checklist.py:286-286",
+        "fda_510k_checklist.py:287-287"
       ],
       "snippet": null
     },
@@ -2663,11 +2663,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 97,
       "line_start": 97,
       "related_files": [
-        "/home/wking53214/observe-perceive/governance_orchestrator.py:108-108"
+        "governance_orchestrator.py:108-108"
       ],
       "snippet": null
     },
@@ -2686,11 +2686,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 148,
       "line_start": 148,
       "related_files": [
-        "/home/wking53214/observe-perceive/governance_orchestrator.py:427-427"
+        "governance_orchestrator.py:427-427"
       ],
       "snippet": null
     },
@@ -2709,11 +2709,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 194,
       "line_start": 194,
       "related_files": [
-        "/home/wking53214/observe-perceive/governance_orchestrator.py:420-420"
+        "governance_orchestrator.py:420-420"
       ],
       "snippet": null
     },
@@ -2732,11 +2732,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/governance_orchestrator.py",
+      "file": "governance_orchestrator.py",
       "line_end": 251,
       "line_start": 251,
       "related_files": [
-        "/home/wking53214/observe-perceive/governance_orchestrator.py:308-308"
+        "governance_orchestrator.py:308-308"
       ],
       "snippet": null
     },
@@ -2755,11 +2755,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 158,
       "line_start": 158,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:162-162"
+        "perceive_consolidated.py:162-162"
       ],
       "snippet": null
     },
@@ -2778,12 +2778,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 159,
       "line_start": 159,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:163-163",
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:167-167"
+        "perceive_consolidated.py:163-163",
+        "perceive_consolidated.py:167-167"
       ],
       "snippet": null
     },
@@ -2802,11 +2802,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 193,
       "line_start": 193,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:195-195"
+        "perceive_consolidated.py:195-195"
       ],
       "snippet": null
     },
@@ -2825,11 +2825,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 194,
       "line_start": 194,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:196-196"
+        "perceive_consolidated.py:196-196"
       ],
       "snippet": null
     },
@@ -2848,12 +2848,12 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 221,
       "line_start": 221,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:223-223",
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:225-225"
+        "perceive_consolidated.py:223-223",
+        "perceive_consolidated.py:225-225"
       ],
       "snippet": null
     },
@@ -2872,11 +2872,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 252,
       "line_start": 252,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:256-256"
+        "perceive_consolidated.py:256-256"
       ],
       "snippet": null
     },
@@ -2895,11 +2895,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 424,
       "line_start": 424,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:436-436"
+        "perceive_consolidated.py:436-436"
       ],
       "snippet": null
     },
@@ -2918,11 +2918,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 833,
       "line_start": 833,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:834-834"
+        "perceive_consolidated.py:834-834"
       ],
       "snippet": null
     },
@@ -2941,11 +2941,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/perceive_consolidated.py",
+      "file": "perceive_consolidated.py",
       "line_end": 845,
       "line_start": 845,
       "related_files": [
-        "/home/wking53214/observe-perceive/perceive_consolidated.py:846-846"
+        "perceive_consolidated.py:846-846"
       ],
       "snippet": null
     },
@@ -2964,11 +2964,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_clinical_governance_system.py",
+      "file": "test_clinical_governance_system.py",
       "line_end": 160,
       "line_start": 160,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_clinical_governance_system.py:161-161"
+        "test_clinical_governance_system.py:161-161"
       ],
       "snippet": null
     },
@@ -2987,11 +2987,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_stage_visibility.py",
+      "file": "test_stage_visibility.py",
       "line_end": 150,
       "line_start": 150,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_stage_visibility.py:155-155"
+        "test_stage_visibility.py:155-155"
       ],
       "snippet": null
     },
@@ -3010,11 +3010,11 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/test_tie_governance_adapter.py",
+      "file": "test_tie_governance_adapter.py",
       "line_end": 185,
       "line_start": 185,
       "related_files": [
-        "/home/wking53214/observe-perceive/test_tie_governance_adapter.py:186-186"
+        "test_tie_governance_adapter.py:186-186"
       ],
       "snippet": null
     },
@@ -3033,7 +3033,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/RED_TEAM_REPORT.md",
+      "file": "RED_TEAM_REPORT.md",
       "line_end": 190,
       "line_start": 190,
       "related_files": [],
@@ -3054,7 +3054,7 @@
     "disposition": null,
     "disposition_note": "",
     "evidence": {
-      "file": "/home/wking53214/observe-perceive/RED_TEAM_REPORT.md",
+      "file": "RED_TEAM_REPORT.md",
       "line_end": 190,
       "line_start": 190,
       "related_files": [],

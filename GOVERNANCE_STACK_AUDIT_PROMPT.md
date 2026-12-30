@@ -241,9 +241,9 @@ Search every repo for this shape:
   pytest ignores with "Unknown config option: env" because `pytest-env` is not
   installed locally or in CI (still live at 717c2e2). Look for: config keys that need an absent plugin,
   `sys.path`/`PYTHONPATH` entries naming directories that do not exist, and
-  hard-coded absolute paths (`grep -rn "/home/wking53214\|/Users/"`). One is
+  hard-coded absolute paths (`grep -rn "/home/\|/Users/"`). One is
   known and still live: `test_orchestrator_ccc_adapter.py:23` inserts
-  `/home/wking53214/CCC`. That test passes on exactly one machine.
+  `~/CCC`. That test passes on exactly one machine.
 - Early `return` before a validation.
 - A gate keyed on a value that no caller supplies.
 
