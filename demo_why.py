@@ -123,7 +123,8 @@ def run_scenario(quiet: bool = False):
     sealed = False
     try:
         from gateway_admission_adapter import GatewayAdmissionAdapter, GatewayEpistemicStatus
-        gateway = GatewayAdmissionAdapter()
+        # Demo switch: no authority check is wired here, so any well-formed authority is accepted.
+        gateway = GatewayAdmissionAdapter(allow_unverified_authority=True)
         sealed_artifact = gateway.seal(
             artifact_id=artifact.artifact_id, payload={"content": content},
             provenance={"source": "SENTINEL", "feed": artifact.metadata.parent_artifact_ids[0]},

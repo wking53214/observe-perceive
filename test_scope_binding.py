@@ -77,7 +77,7 @@ def test_an_admission_for_another_artifact_does_not_back_this_one(orchestrator):
 
 def test_the_admission_adapter_passes_the_seal_through(orchestrator):
     from test_gateway_admission_adapter import _chain_artifact
-    adapter = GatewayAdmissionAdapter()
+    adapter = GatewayAdmissionAdapter(allow_unverified_authority=True)
     result = adapter.govern_admitted(orchestrator, _sealed("gw-001"), _chain_artifact("gw-001"),
                                      operation_type="escalate", context={"patient_id": "P001"})
     assert result["status"] == "APPROVED_AND_EXECUTED" and result["scope_sealed"] is True

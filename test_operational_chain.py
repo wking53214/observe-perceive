@@ -159,7 +159,7 @@ def test_the_registry_ledger_reconciler_desk_and_heartbeat_work_as_one_chain(tmp
             def __init__(self, aid, content):
                 self.artifact_id, self.content, self.metadata = aid, content, _Meta(aid)
 
-        gateway = GatewayAdmissionAdapter()
+        gateway = GatewayAdmissionAdapter(allow_unverified_authority=True)
         sealed = gateway.seal(artifact_id="chain-1", payload={"content": "escalate P001"},
                               provenance={"source": "SENTINEL"}, epistemic_status=GatewayEpistemicStatus.INFERENCE,
                               authority_actor="CHARGE_NURSE", authority_grant="unit-escalation", execute=True)

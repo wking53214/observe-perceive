@@ -161,7 +161,8 @@ def run_action(workdir: Path, *, artifact_id: str = "feed-icu-3-0042", execution
     occurred = _EVENT_TIME
     artifact = FeedArtifact(artifact_id, "escalate P001: sustained tachycardia, SpO2 91", occurred)
     from gateway_admission_adapter import GatewayAdmissionAdapter, GatewayEpistemicStatus
-    gateway = GatewayAdmissionAdapter()
+    # Demo switch: no authority check is wired here, so any well-formed authority is accepted.
+    gateway = GatewayAdmissionAdapter(allow_unverified_authority=True)
     sealed = gateway.seal(
         artifact_id=artifact_id, payload={"content": artifact.content},
         provenance={"source": "SENTINEL", "feed": "feed-icu-3", "occurred_at": occurred.isoformat()},
@@ -299,7 +300,7 @@ def attack_after_restart(workdir: Path, explained: Dict[str, Any]) -> Dict[str, 
     sealed = GatewayAdmissionAdapter.seal(artifact_id=artifact.artifact_id, payload={"content": artifact.content},
                                           provenance={"source": "SENTINEL"}, epistemic_status=GatewayEpistemicStatus.INFERENCE,
                                           authority_actor="CHARGE_NURSE", authority_grant="unit-escalation", execute=True)
-    again = GatewayAdmissionAdapter().govern_admitted(orchestrator, sealed, artifact, operation_type="escalate",
+    again = GatewayAdmissionAdapter(allow_unverified_authority=True).govern_admitted(orchestrator, sealed, artifact, operation_type="escalate",
                                                        operation_func=executor,
                                                        context={"patient_id": "P001", "execution_id": "exec-0042"},
                                                        vitals_snapshot=_vitals())
