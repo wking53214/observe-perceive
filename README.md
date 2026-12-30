@@ -1,6 +1,6 @@
 # observe-perceive
 
-**Hub of the governed action stack.** Version `1.3.0`. Python ≥ 3.11. Hard dependency: [`Conservation_Kernel`](https://github.com/wking53214/Conservation_Kernel) `@22764a4`. Optional extras: Gateway, CCC, CCCb, GEMS (pinned to `f7d40fc`; see the GEMS pin row in section 4), fortress-kernel, CNS.
+**Hub of the governed action stack.** Version `1.3.0`. Python ≥ 3.11. Hard dependency: [`Conservation_Kernel`](https://github.com/wking53214/Conservation_Kernel) `@2fb3f3e`. Optional extras: Gateway, CCC, CCCb, GEMS (pinned to `f7d40fc`; see the GEMS pin row in section 4), fortress-kernel, CNS.
 
 Pediatric sepsis monitoring is the **reference domain**, not the product boundary.
 
@@ -165,7 +165,7 @@ Duck-typed sentinel artifact with event time → orchestrator result dict + rece
                     ├── fortress-kernel (opt, extra `fortress`)
                     └── CNS v4.5.1 (opt, extra `cns`; root admission and `production` need it)
 observe-perceive ───┤
-                    ├── Conservation_Kernel @22764a4   HARD
+                    ├── Conservation_Kernel @2fb3f3e   HARD
                     ├── observe_consolidated + perceive_consolidated  (in-tree)
                     └── execution_guard ledger (JSONL)
                          │

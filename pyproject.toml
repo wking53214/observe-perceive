@@ -19,7 +19,7 @@ dependencies = [
   # 4e7c0d9 the kernel also refuses to be built without an evidence guard (or an explicit
   # allow_unguarded_evidence); observe-perceive builds its kernels with
   # root_admission.refuse_all_evidence, because it adds no evidence itself.
-  "conservation-kernel @ git+https://github.com/wking53214/conservation_kernel@22764a439b8bcba9d9fcb2595ba249b44992d613",
+  "conservation-kernel @ git+https://github.com/wking53214/conservation_kernel@2fb3f3eff6feccb636806c26705487dcac0e1518",
 ]
 
 [project.optional-dependencies]
