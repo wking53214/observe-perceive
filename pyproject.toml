@@ -19,7 +19,7 @@ dependencies = [
   # 4e7c0d9 the kernel also refuses to be built without an evidence guard (or an explicit
   # allow_unguarded_evidence); observe-perceive builds its kernels with
   # root_admission.refuse_all_evidence, because it adds no evidence itself.
-  "conservation-kernel @ git+https://github.com/wking53214/conservation_kernel@22764a439b8bcba9d9fcb2595ba249b44992d613",
+  "conservation-kernel @ git+https://github.com/wking53214/conservation_kernel@2fb3f3eff6feccb636806c26705487dcac0e1518",
 ]
 
 [project.optional-dependencies]
@@ -43,12 +43,15 @@ dependencies = [
 # the CCCb commit that CCC 3fbb480 names in its own `match` extra. The suite
 # gave the same counts before and after. requirements-demo.txt pins the same
 # CCC commit for the CNS demo (moved there on 2026-12-26 as well).
+# 2026-12-30: Governance_Gateway moved to 70092f9, CCC to e5deacb and (in
+# dependencies above) Conservation_Kernel to 2fb3f3e. requirements-demo.txt was
+# not moved. GEMS stays: its newer commits require an older kernel.
 chain = [
-  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@3fbb480953d912c6944b094d30950f40964e79b8",
+  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@e5deacb12230d094d31773991c4fe6315cf141fc",
   # CCCb: the text matcher current CCC requires before it records a finding.
   "cccb @ git+https://github.com/wking53214/CCCb@9419341a45a3e4746c8e7bb19cd7d3cac1e210bc",
   "gems-infrastructure @ git+https://github.com/wking53214/GEMS@f7d40fc7c0a6b38b5a2d7073ee59a5686db65d8e",
-  "governance-gateway @ git+https://github.com/wking53214/Governance_Gateway@c507be7279c4488f98404514fcea2c900c53168e",
+  "governance-gateway @ git+https://github.com/wking53214/Governance_Gateway@70092f94ed69c056c888f81c4ea795345f822940",
 ]
 # Opt-in strict stage; numpy comes in through its own metadata.
 # Pinned to fortress-kernel d5a373c (2026-12-28, fortress-kernel PR #33). The

@@ -12,6 +12,7 @@ Two things under test, and the second is the one that mattered:
    the door still cannot get past it.
 """
 
+import inspect
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from typing import List
@@ -85,7 +86,7 @@ def _sealed(artifact_id="gw-001", execute=True):
 
 @pytest.fixture
 def adapter():
-    return GatewayAdmissionAdapter()
+    return GatewayAdmissionAdapter(allow_unverified_authority=True)
 
 
 @pytest.fixture
@@ -321,3 +322,47 @@ def test_an_admitted_execute_artifact_runs_the_whole_chain(adapter, orchestrator
     assert result["status"] == "APPROVED_AND_EXECUTED", result.get("reason")
     assert result["admission"].admitted is True
     assert result["conservation_decision"].verified is True
+
+
+# -- authority is checked, or the caller says it is not ----------------------
+
+class _Checked:
+    """Stands for a gateway that holds an authority check, for the construction rule only."""
+    authority_verifier = staticmethod(lambda authority: True)
+
+
+def test_with_no_gateway_and_no_switch_the_adapter_is_not_built():
+    with pytest.raises(ValueError, match="allow_unverified_authority"):
+        GatewayAdmissionAdapter()
+
+
+def test_a_gateway_that_checks_nothing_is_refused():
+    from gateway_admission_adapter import GovernanceGateway
+    with pytest.raises(ValueError, match="allow_unverified_authority"):
+        GatewayAdmissionAdapter(GovernanceGateway())
+
+
+@pytest.mark.parametrize("switch", [None, False, 1, "yes"])
+def test_only_a_literal_true_switches_the_check_off(switch):
+    with pytest.raises(ValueError):
+        GatewayAdmissionAdapter(allow_unverified_authority=switch)
+
+
+def test_a_gateway_with_a_check_needs_no_switch():
+    gateway = _Checked()
+    assert GatewayAdmissionAdapter(gateway).gateway is gateway
+
+
+def test_a_made_up_authority_is_refused_at_a_checking_door():
+    from gateway_admission_adapter import GovernanceGateway
+    if "authority_verifier" not in inspect.signature(GovernanceGateway).parameters:
+        pytest.skip("this installed Governance_Gateway predates authority verifiers")
+    adapter = GatewayAdmissionAdapter(GovernanceGateway(
+        authority_verifier=lambda a: (a.actor, a.grant) == ("sentinel", "escalate")))
+    assert adapter.admit(_sealed()).admitted
+    forged = GatewayAdmissionAdapter.seal(
+        artifact_id="forged-1", payload={"action": "escalate", "subject": "P001"},
+        provenance={"producer": "SENTINEL"}, epistemic_status=EpistemicStatus.DECISION,
+        authority_actor="anyone", authority_grant="anything", execute=True)
+    result = adapter.admit(forged)
+    assert not result.admitted and not result.execution_permitted

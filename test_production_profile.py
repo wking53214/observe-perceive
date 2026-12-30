@@ -144,7 +144,7 @@ def test_a_correct_wiring_executes_a_governed_action_end_to_end(tmp_path):
     t = datetime.now(timezone.utc).replace(microsecond=0) - timedelta(minutes=5)
     effects = []
     o = build(tmp_path)
-    gw = GatewayAdmissionAdapter()
+    gw = GatewayAdmissionAdapter(allow_unverified_authority=True)
     sealed = gw.seal(artifact_id="prod-1", payload={"content": "escalate P001"}, provenance={"source": "SENTINEL"},
                      epistemic_status=GatewayEpistemicStatus.INFERENCE, authority_actor="CHARGE_NURSE",
                      authority_grant="unit-escalation", execute=True)
