@@ -39,6 +39,13 @@ sealing is refused.
 Duck-typed at the outer edge like the other seams here, but the Gateway's own
 types are imported when present -- it is a validator, and validating a
 structural stand-in would be validating nothing.
+
+Authority is checked, or the caller says it is not
+-------------------------------------------------
+A Gateway with no authority check set accepts whatever authority an artifact
+declares, including a made-up one with EXECUTE scope. The adapter therefore
+refuses to be built over such a gateway, or with none, unless the caller passes
+`allow_unverified_authority=True`. That switch is for examples and tests.
 """
 
 from __future__ import annotations
@@ -90,13 +97,26 @@ class AdmissionResult:
 class GatewayAdmissionAdapter:
     """Governance Gateway as the chain's front door."""
 
-    def __init__(self, gateway=None):
+    #: The Gateway's authority-check slots. With none of them filled, any
+    #: well-formed authority passes.
+    _AUTHORITY_CHECKS = ("authority_verifier", "artifact_authority_verifier",
+                         "artifact_grant_verifier")
+
+    def __init__(self, gateway=None, *, allow_unverified_authority: bool = False):
         if GovernanceGateway is None:
             raise ImportError(
                 "Governance_Gateway not found. Clone it beside this repo "
                 "(../Governance_Gateway) or install it."
             )
-        self.gateway = gateway or GovernanceGateway()
+        checked = any(callable(getattr(gateway, name, None)) for name in self._AUTHORITY_CHECKS)
+        if not checked and allow_unverified_authority is not True:
+            raise ValueError(
+                "GatewayAdmissionAdapter needs a gateway that checks authority (a "
+                "GovernanceGateway built with an authority verifier), or "
+                "allow_unverified_authority=True to say that any well-formed authority "
+                "is accepted (examples and tests only)."
+            )
+        self.gateway = gateway if gateway is not None else GovernanceGateway()
 
     # ------------------------------------------------------------------
     # Admission
