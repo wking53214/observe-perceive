@@ -28,6 +28,9 @@ THE ROSTER (three seats, and the super gate adds a fourth)
                                      ruling's side is read from the decision itself (what PERCEIVE judged), not
                                      from the request, so a decision about other content is refused.
 
+Every PASS is also compared with the thing its own seat was handed (`BINDINGS`, CNS strict binding): a seat that
+answers about another ruling or another root is a refusal, whatever it said.
+
 The ruling is the OMEGA end because it is PERCEIVE's product, and the roster needs both ends: the super gate
 calls a decision a go only when an OMEGA gate ran, so an ALPHA-only roster could never open the guard.
 
@@ -35,8 +38,8 @@ WHAT IT DOES NOT DO
 
 The ruling is built by the caller in the same process, and the approval proof is a process-local key. This stops
 a root being registered without a roster saying yes to that exact document. It does not stop hostile code in
-the same process, and an approval means nothing to another process. `reads_*` below are policy, like the
-required seats: they are only as honest as this file, so review them with `REQUIRED_SEATS`.
+the same process, and an approval means nothing to another process. `reads_*` and `binds_*` below are policy, like
+the required seats: they are only as honest as this file, so review them with `REQUIRED_SEATS`.
 
 CNS is imported only when `admit` runs. Without it `admit` raises CnsNotInstalled and nothing is registered.
 """
@@ -47,7 +50,7 @@ import importlib
 import inspect
 import threading
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Any
 
 __all__ = [
     "REQUIRED_SEATS",
@@ -90,11 +93,12 @@ def _guard_for(guard_type: Any) -> Any:
     `SuperGate(required=...)` is checked at construction, but whoever builds a roster can name fewer seats and
     still get a complete-looking decision. CNS `DecisionGuard(expected_seats=...)` refuses a decision whose
     roster lacks a seat the ACTING side needs. The CNS this repository pins (v4.3.0) has it; an older CNS predates it, and there the guard is built as
-    before and `expected_seats` does not exist: use a CNS that has it to get the check.
+    before and `expected_seats` does not exist: use a CNS that has it to get the check. `require_strict_binding` is
+    the same kind of setting, for a roster built without a reader for every seat (the default from CNS v5.0.0).
     """
-    if "expected_seats" in inspect.signature(guard_type.__init__).parameters:
-        return guard_type(reads_root, expected_seats=REQUIRED_SEATS)
-    return guard_type(reads_root)
+    known = inspect.signature(guard_type.__init__).parameters
+    wanted = {"expected_seats": REQUIRED_SEATS, "require_strict_binding": True}
+    return guard_type(reads_root, **{name: value for name, value in wanted.items() if name in known})
 
 
 class RootNotAdmitted(Exception):
@@ -119,7 +123,7 @@ def _cns() -> Any:
 def require_root_admission() -> None:
     """Raise CnsNotInstalled, naming the install command, unless this environment can run a root admission.
 
-    The guard needs CNS with `DecisionGuard` (v2.2.0 or later) and the kernel's CNS connector. `admit` finds that
+    The guard needs CNS with `DecisionGuard` and strict binding (v2.3.0 or later) and the kernel's CNS connector. `admit` finds that
     out too, but only partway through a request, where it reads as a stage crash. An example calls this first, so
     a missing or too-old CNS is reported before anything runs."""
     from cns_connector import INSTALL_HINT, CnsNotInstalled
@@ -156,6 +160,34 @@ def reads_root(artifact: Any) -> Any:
     return _judged(artifact.artifact_id, artifact.content_digest)
 
 
+def _ruling_binding(end: str, ruling: Ruling) -> tuple:
+    """What a PASS of PERCEIVE's `end` seat is bound to for this ruling: the subject label and the content digest."""
+    decision = ruling.decision
+    approval = getattr(getattr(decision, "approval", None), "value", str(getattr(decision, "approval", "")))
+    return f"perceive:{end.lower()}:{ruling.request_id}", _cns().subject_digest({
+        "decision_id": str(getattr(decision, "decision_id", "")), "request_id": ruling.request_id,
+        "approval": approval, "audit_hash": getattr(decision, "perceive_audit_hash", ""),
+        "artifact_id": ruling.artifact_id, "artifact_hash": ruling.artifact_hash})
+
+
+def binds_request(ruling: Ruling) -> tuple:
+    return _ruling_binding("ALPHA", ruling)
+
+
+def binds_ruling(ruling: Ruling) -> tuple:
+    return _ruling_binding("OMEGA", ruling)
+
+
+def binds_root(artifact: Any) -> tuple:
+    """What the kernel's root seat binds, by the digest function the kernel exports."""
+    from conservation_kernel.cns_connector import DEFAULT_ROOT_SUBJECT, root_digest
+    return DEFAULT_ROOT_SUBJECT, root_digest(artifact)
+
+
+#: What each seat's PASS must be bound to, worked out from what that seat was handed.
+BINDINGS = {SEAT_REQUEST: binds_request, SEAT_ROOT: binds_root, SEAT_RULING: binds_ruling}
+
+
 class _RulingGateBase:
     """Shared plumbing for PERCEIVE's two seats: the end, the bound verdict, and fail-closed on a wrong candidate."""
 
@@ -172,11 +204,9 @@ class _RulingGateBase:
     def check(self, candidate: Any) -> Any:
         cns = _cns()
 
-        def verdict(outcome: Any, reason: str, bound: Optional[dict] = None) -> Any:
-            return cns.GateResult(
-                gate=self.name, position=self.position, outcome=outcome, reason=reason,
-                subject=f"perceive:{self._end.lower()}:{candidate.request_id}" if bound is not None else "",
-                subject_digest=cns.subject_digest(bound) if bound is not None else "")
+        def verdict(outcome: Any, reason: str, bound: tuple = ("", "")) -> Any:
+            return cns.GateResult(gate=self.name, position=self.position, outcome=outcome, reason=reason,
+                                  subject=bound[0], subject_digest=bound[1])
 
         if not isinstance(candidate, Ruling):
             return verdict(cns.GateOutcome.TERMINAL_BREACH,
@@ -184,12 +214,7 @@ class _RulingGateBase:
         why = self._faults(candidate)
         if why:
             return verdict(cns.GateOutcome.TERMINAL_BREACH, "; ".join(why))
-        decision = candidate.decision
-        approval = getattr(getattr(decision, "approval", None), "value", str(getattr(decision, "approval", "")))
-        return verdict(cns.GateOutcome.PASS, "", {
-            "decision_id": str(getattr(decision, "decision_id", "")), "request_id": candidate.request_id,
-            "approval": approval, "audit_hash": getattr(decision, "perceive_audit_hash", ""),
-            "artifact_id": candidate.artifact_id, "artifact_hash": candidate.artifact_hash})
+        return verdict(cns.GateOutcome.PASS, "", _ruling_binding(self._end, candidate))
 
 
 class RequestGate(_RulingGateBase):
@@ -244,7 +269,8 @@ class RootAdmission:
                  ("PERCEIVE", RulingGate())]
         decision = SuperGate(seats, required=REQUIRED_SEATS,
                              same_subject={SEAT_REQUEST: reads_request, SEAT_ROOT: reads_root,
-                                           SEAT_RULING: reads_ruling}
+                                           SEAT_RULING: reads_ruling},
+                             binding_of=BINDINGS, strict_binding=True
                              ).decide({SEAT_REQUEST: ruling, SEAT_ROOT: root, SEAT_RULING: ruling})
         guard = _guard_for(DecisionGuard)
         try:
