@@ -44,7 +44,7 @@ dependencies = [
 # gave the same counts before and after. requirements-demo.txt pins the same
 # CCC commit for the CNS demo (moved there on 2026-12-26 as well).
 chain = [
-  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@3fbb480953d912c6944b094d30950f40964e79b8",
+  "cognitive-continuity-constitution @ git+https://github.com/wking53214/CCC@e5deacb12230d094d31773991c4fe6315cf141fc",
   # CCCb: the text matcher current CCC requires before it records a finding.
   "cccb @ git+https://github.com/wking53214/CCCb@9419341a45a3e4746c8e7bb19cd7d3cac1e210bc",
   "gems-infrastructure @ git+https://github.com/wking53214/GEMS@f7d40fc7c0a6b38b5a2d7073ee59a5686db65d8e",
