@@ -19,6 +19,7 @@ from perceive_consolidated import PerceiveGovernanceKernel, PolicyEnforcementCon
 importorskip_cns("cns_composition.decision_guard", "root admission needs the CNS release with DecisionGuard")
 importorskip_cns("conservation_kernel.cns_connector", "root admission needs the kernel's CNS connector")
 
+import root_admission  # noqa: E402
 from root_admission import REQUIRED_SEATS, RequestGate, RootAdmission, RootNotAdmitted, Ruling, RulingGate, refuse_all_evidence  # noqa: E402
 
 
@@ -187,3 +188,42 @@ def test_a_request_that_names_no_request_id_is_refused():
 def test_the_required_seats_name_every_check():
     assert REQUIRED_SEATS == ("PERCEIVE:perceive_request", "Conservation_Kernel:root_admission",
                               "PERCEIVE:perceive_ruling", "CNS:same_subject")
+
+
+# ------------------------------------------------------- every PASS is about what its own seat was handed
+
+def _admission_parts(request_id="req-b"):
+    admission = RootAdmission()
+    kernel = ConservationKernel(root_guard=admission, evidence_guard=refuse_all_evidence)
+    root = _fresh_root("bound-1")
+    ruling = Ruling(decision=_decision(request_id, about=root), request_id=request_id, artifact_id=root.artifact_id,
+                    artifact_hash=root.content_digest)
+    return admission, kernel, ruling, root
+
+
+def test_the_roster_is_built_with_strict_binding_and_a_reader_for_every_seat_it_seats():
+    admission, kernel, ruling, root = _admission_parts()
+    assert admission.admit(kernel, ruling, root).strict_binding is True
+    assert set(root_admission.BINDINGS) == set(REQUIRED_SEATS) - {"CNS:same_subject"}
+
+
+@pytest.mark.parametrize("gate_type", [RequestGate, RulingGate])
+def test_a_perceive_seat_that_answers_about_another_ruling_is_refused(gate_type, monkeypatch):
+    """The seat passes, about a ruling it was not handed. Its own PASS is what gives it away."""
+    admission, kernel, ruling, root = _admission_parts()
+    other = _admission_parts("req-other")[2]
+    honest = gate_type.check
+    monkeypatch.setattr(gate_type, "check", lambda self, candidate: honest(self, other))
+    with pytest.raises(RootNotAdmitted):
+        admission.admit(kernel, ruling, root)
+    assert admission(root) is False
+
+
+def test_a_root_seat_that_answers_about_another_root_is_refused(monkeypatch):
+    from conservation_kernel.cns_connector import CnsRootAdmissionGate
+    admission, kernel, ruling, root = _admission_parts()
+    honest = CnsRootAdmissionGate.check
+    monkeypatch.setattr(CnsRootAdmissionGate, "check", lambda self, candidate: honest(self, _fresh_root("bound-2")))
+    with pytest.raises(RootNotAdmitted):
+        admission.admit(kernel, ruling, root)
+    assert admission(root) is False
