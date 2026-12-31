@@ -23,7 +23,8 @@ nothing may ship while no one can sign. Engineering does not decide any of this 
 | An acceptable alarm burden (events and notifications per patient-day, per unit) | `ALARM_BURDEN.md`, `REAL_DATA_REPLAY_CHECKLIST.md` | `alarm_burden.py` on a real de-identified stream; `ticket_burden.py` on a real pilot's desk log |
 | Which events count as deterioration for validation (documented sepsis alert, rapid response call, unplanned transfer, intubation) | the sheet, section D2; validation plan section 2 | a replay design once the events are defined |
 | Whether adults and older adolescents are in scope (floor, adult cassette, per-unit age limit) | decision D7 in `PRODUCTION_READINESS.md` | the floor exists; a cassette needs their numbers |
-| Single-channel rules (a lone HR 45 or 200, a lone SpO2 below the age norm, temperature, RR) and an adolescent age row | the sheet, S1 to S10 | a rule behind a setting with their numbers, pinned by a test |
+| Single-channel rules (a lone HR 45 or 200, a lone SpO2 below the age norm, temperature, RR) | the sheet, S1 to S9 | a rule behind a setting with their numbers, pinned by a test |
+| Confirm or change the preschool, school and adolescent age rows, which replaced the single "child" row | the sheet, section C and S10; register C2 | provisional limits from published references, not clinically validated, each changeable as a setting |
 | Every change to a number, rule or default afterwards | `CHANGE_CONTROL_AND_VALIDATION.md` section 3 | classification (safe direction, weakening, structural), validation, shadow run, the four release identifiers |
 
 ## What they sign, and how

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Two out-of-date passages corrected (docs only).** After the single "child" age row was split, the SYNTHETIC demonstration in `docs/race/ALARM_BURDEN.md` still listed a
+  slow-heart-rate rule and one age group, and `docs/race/CLINICAL_OWNER_ROLE.md` still asked for an adolescent row. The demonstration now matches a fresh run; the role page asks the
+  clinical owner to confirm or change the provisional rows. No code or test changed.
+
 - **Root admission checks every seat's answer against what that seat was handed (code and tests; no pre-existing test edited).** The roster in `root_admission.py` is now built with CNS strict binding and a reader for each of its three seats, so a PASS about another ruling or another root is a refusal. The guard asks for such a roster when CNS can enforce it. Same results otherwise. It runs on the pinned CNS v4.5.1 and on 5.0.0 (not yet tagged), which refuses a roster without the readers; the pin did not move. Root admission now needs CNS v2.3.0 or later (the production profile already needed v4.0.0).
 
 - **The Gateway door no longer accepts a made-up authority by default (BREAKING for callers of `GatewayAdmissionAdapter`).** With nothing passed, the adapter built a Gateway with no authority check, and an artifact naming any actor and grant, with EXECUTE scope, was admitted. The adapter now raises unless it is given a Gateway that holds an authority verifier, or `allow_unverified_authority=True`. The two examples pass the switch and so still check no authority. Existing tests that built the adapter with nothing now pass the switch: `test_gateway_admission_adapter.py` (the shared fixture), `test_production_profile.py`, `test_scope_binding.py`, `test_chain_adversarial.py`, `test_operational_chain.py`.
