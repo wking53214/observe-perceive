@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Settled decisions can be handed to an outside custodian, one way (new module, tests and docs; no existing code changed).** The receipt log is signed with this deployment's own key, so its holder can rewrite it. `python -m custody_handoff run` gives each settled receipt's hashes, with what the effect log shows, to sentinel_os (its `governed_action` rule pack; the contract is `docs/action_custody_v1.md` there). It is a scheduled job like the reconciler: the orchestrator does not import it or wait for it, and records wait in an outbox file while the custodian is down. Nothing readable is sent, and artifact and effect digests are keyed. An address that is not https is refused, except on the same machine. Exit codes follow the reconciler's. It alarms when a receipt already handed over has changed or gone; sentinel_os's `tools/compare_action_log.py` makes the same comparison from the custodian's side, where the key holder here cannot edit it. Not shown by it: that the effect log is independent, or that a receipt was true when it was handed over. `docs/KEY_CUSTODY.md` has its three keys. New `test_custody_handoff.py` (57 tests).
+
 - **Two out-of-date passages corrected (docs only).** After the single "child" age row was split, the SYNTHETIC demonstration in `docs/race/ALARM_BURDEN.md` still listed a
   slow-heart-rate rule and one age group, and `docs/race/CLINICAL_OWNER_ROLE.md` still asked for an adolescent row. The demonstration now matches a fresh run; the role page asks the
   clinical owner to confirm or change the provisional rows. No code or test changed.
